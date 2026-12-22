@@ -10,8 +10,6 @@ const SOURCES = {
   lxx: "https://raw.githubusercontent.com/deuterotheodore/LXX/main/LXX.tsv",
 };
 
-type VerseRecord = { code: string; chapter: number; verse: number; text: string };
-
 const LXX_BOOK_MAP: Record<string, string> = {
   Gen:"GEN", Exo:"EXO", Lev:"LEV", Num:"NUM", Deu:"DEU",
   JoB:"JOS", JoA:"JOS", Jos:"JOS", JuB:"JDG", JuA:"JDG", Jdg:"JDG",
