@@ -132,7 +132,7 @@ export default function ParallelReader({
         <p className="text-nkrv">{entry.nkrv}</p>
       ) : (
         <p className="missing-verse-text">
-          개역개정 본문이 아직 로드되지 않았습니다. &lsquo;본문·출처&rsquo;에서 JSON/텍스트를 가져오세요.
+          개역한글 본문이 아직 로드되지 않았습니다. &lsquo;본문·출처&rsquo;에서 JSON/텍스트를 가져오세요.
         </p>
       );
     }
@@ -149,7 +149,7 @@ export default function ParallelReader({
   };
 
   const colMeta: Record<TranslationKey, { title: string; subtitle: string }> = {
-    nkrv: { title: "개역개정 (NKRV)", subtitle: "한국어 성경" },
+    nkrv: { title: "개역한글 (KRV)", subtitle: "한국어 성경" },
     kjv: { title: "King James Version (KJV)", subtitle: "1769 Public Domain" },
     lxx:
       book.testament === "OT"
