@@ -108,10 +108,10 @@ export default function DataSourcesModal({
 
         <div className="modal-body" style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
           <div className="info-callout">
-            <strong>저작권 및 출처 안내 (개역개정 · KJV · 칠십인경)</strong>
+            <strong>저작권 및 출처 안내 (개역한글 · KJV · 칠십인경)</strong>
             <ul style={{ marginTop: "6px", paddingLeft: "18px", display: "flex", flexDirection: "column", gap: "4px" }}>
               <li>
-                <strong>개역개정판(NKRV)</strong>의 저작권은 <strong>대한성서공회</strong>에 있습니다. 인터넷선교회 등 외부 성경 사이트에 게시된 본문이라도 출처 표기만으로 전체 성경 텍스트를 앱에 무단 복제·재배포하는 것은 저작권법상 허용되지 않습니다.
+                <strong>개역한글판(KRV)</strong>의 저작권은 <strong>대한성서공회</strong>에 있습니다. 인터넷선교회 등 외부 성경 사이트에 게시된 본문이라도 출처 표기만으로 전체 성경 텍스트를 앱에 무단 복제·재배포하는 것은 저작권법상 허용되지 않습니다.
               </li>
               <li>
                 따라서 이 앱은 저작권 준수를 위해 대표 샘플 구절(출처 표기)을 기본 제공하고, 사용자가 개인 연구용으로 합법적으로 보유한 JSON·TSV·텍스트 파일을 <strong>브라우저 로컬 저장소</strong>에 직접 불러와 전체 66권을 대조할 수 있도록 설계되었습니다. (서버 연동 시 <code>/api/bible</code> 환경변수 <code>BIBLE_API_URL</code> 사용 가능)
@@ -133,13 +133,13 @@ export default function DataSourcesModal({
                 style={{ flex: 1, minWidth: "240px", padding: "8px 12px" }}
                 value={attrDraft}
                 onChange={(e) => setAttrDraft(e.target.value)}
-                placeholder="예: 대한성서공회 개역개정판 사용 (개인 연구용)"
+                placeholder="예: 대한성서공회 개역한글판 사용 (개인 연구용)"
               />
               <button
                 type="button"
                 className="secondary-btn"
                 onClick={() => {
-                  onUpdateAttribution(attrDraft.trim() || "대한성서공회 개역개정판");
+                  onUpdateAttribution(attrDraft.trim() || "대한성서공회 개역한글판");
                   setStatusMessage("출처 표기 문구가 업데이트되었습니다.");
                 }}
               >
@@ -165,7 +165,7 @@ export default function DataSourcesModal({
                     className={`segmented-btn ${targetTranslation === key ? "active" : ""}`}
                     onClick={() => setTargetTranslation(key)}
                   >
-                    {key === "nkrv" ? "개역개정" : key === "kjv" ? "KJV" : "칠십인경(LXX)"} ({customCounts[key]}절)
+                    {key === "nkrv" ? "개역한글" : key === "kjv" ? "KJV" : "칠십인경(LXX)"} ({customCounts[key]}절)
                   </button>
                 ))}
               </div>
