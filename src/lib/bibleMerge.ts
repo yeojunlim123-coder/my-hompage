@@ -21,7 +21,7 @@ export function resolveChapterData(
   const customKjv = customCorpus.kjv?.[bookId]?.[chapter] ?? {};
   const customLxx = customCorpus.lxx?.[bookId]?.[chapter] ?? {};
 
-  const verseNumbers = new Set<number>();
+  const book = getBookById(bookId);\n  const verseNumbers = new Set<number>();
   if (builtin) {
     for (const v of builtin.verses) verseNumbers.add(v.verse);
   }
@@ -47,7 +47,7 @@ export function resolveChapterData(
       lxx: customLxx[vNum] ?? base?.lxx,
       lxxBrenton: base?.lxxBrenton,
       lxxNote: base?.lxxNote,
-      gnt: base?.gnt,
+      gnt: book?.testament === "NT" ? (customLxx[vNum] ?? base?.gnt) : base?.gnt,
     };
   });
 
