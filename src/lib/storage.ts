@@ -28,7 +28,7 @@ export const DEFAULT_SETTINGS: ReaderSettings = {
   showLxxTranslit: true,
   showLxxBrenton: true,
   showGntInNt: true,
-  nkrvAttributionLabel: "대한성서공회 개역개정판 (출처 표기)",
+  nkrvAttributionLabel: "대한성서공회 개역한글판 (출처 표기)",
 };
 
 export const EMPTY_CUSTOM_CORPUS: CustomTranslationStore = {

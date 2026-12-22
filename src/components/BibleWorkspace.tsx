@@ -9,6 +9,7 @@ import StudyDrawer from "@/components/StudyDrawer";
 import TopHeader from "@/components/TopHeader";
 import { BIBLE_BOOKS, getBookById } from "@/data/books";
 import { resolveChapterData } from "@/lib/bibleMerge";
+import { loadFullPublicCorpus, mergeCorpus } from "@/lib/fullPublicCorpus";
 import {
   loadBookmarks,
   loadCustomCorpus,
@@ -85,8 +86,33 @@ function BibleWorkspaceClient() {
   const [bookmarks, setBookmarks] = useState<Record<string, StudyBookmark>>(() =>
     loadBookmarks()
   );
-  const [customCorpus, setCustomCorpus] = useState<CustomTranslationStore>(() =>
+  const [localCustomCorpus, setCustomCorpus] = useState<CustomTranslationStore>(() =>
     loadCustomCorpus()
+  );
+  const [publicCorpus, setPublicCorpus] = useState<CustomTranslationStore>(() => ({ nkrv: {}, kjv: {}, lxx: {} }));
+  const [corpusLoadState, setCorpusLoadState] = useState<"loading" | "ready" | "error">("loading");
+
+  useEffect(() => {
+    let active = true;
+    loadFullPublicCorpus()
+      .then(({ corpus, counts }) => {
+        if (!active) return;
+        setPublicCorpus(corpus);
+        setCorpusLoadState("ready");
+        console.info("Full Bible corpus loaded", counts);
+      })
+      .catch((error) => {
+        if (!active) return;
+        console.error("Full Bible corpus failed to load", error);
+        setCorpusLoadState("error");
+        setToast("전체 성경 본문을 불러오지 못했습니다. 네트워크 연결을 확인하거나 본문·출처에서 파일을 가져와 주세요.");
+      });
+    return () => { active = false; };
+  }, []);
+
+  const customCorpus = useMemo(
+    () => mergeCorpus(publicCorpus, localCustomCorpus),
+    [publicCorpus, localCustomCorpus]
   );
 
   const [isNavigatorOpen, setIsNavigatorOpen] = useState(false);
