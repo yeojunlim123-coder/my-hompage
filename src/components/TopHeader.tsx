@@ -35,7 +35,7 @@ interface TopHeaderProps {
 }
 
 const TRANSLATION_LABELS: { key: TranslationKey; label: string }[] = [
-  { key: "nkrv", label: "개역개정" },
+  { key: "nkrv", label: "개역한글" },
   { key: "kjv", label: "KJV" },
   { key: "lxx", label: "칠십인경 (LXX)" },
 ];
@@ -85,7 +85,7 @@ export default function TopHeader({
               </div>
               <div className="brand-title-wrap">
                 <span className="brand-title">삼중 대조 성경</span>
-                <span className="brand-subtitle">개역개정 · KJV · 칠십인경</span>
+                <span className="brand-subtitle">개역한글 · KJV · 칠십인경</span>
               </div>
             </div>
 
