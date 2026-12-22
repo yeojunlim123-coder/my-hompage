@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import {
   Crimson_Pro,
   Gentium_Plus,
@@ -38,7 +38,6 @@ export const metadata: Metadata = {
     "개역개정, King James Version(KJV), 그리고 헬라어 칠십인경(Septuagint, LXX)을 한 화면에서 구절 단위로 동시에 비교하고 묵상할 수 있는 Next.js 성경 연구 웹 애플리케이션입니다.",
   applicationName: "삼중 대조 성경",
   manifest: "/manifest.webmanifest",
-  themeColor: "#f8f7f3",
   appleWebApp: {
     capable: true,
     title: "대조성경",
@@ -48,6 +47,10 @@ export const metadata: Metadata = {
     icon: "/icon.svg",
     apple: "/icon.svg",
   },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#f8f7f3",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
