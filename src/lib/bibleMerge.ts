@@ -19,7 +19,7 @@ export function resolveChapterData(
   const builtin = getBuiltinChapter(bookId, chapter);
   const customNkrv = customCorpus.nkrv?.[bookId]?.[chapter] ?? {};
   const customKjv = customCorpus.kjv?.[bookId]?.[chapter] ?? {};
-  const customLxx = customCorpus.lxx?.[bookId]?.[chapter] ?? {};
+  const customLxx = customCorpus.lxx?.[bookId]?.[chapter] ?? {};\n  const book = getBookById(bookId);
 
   const book = getBookById(bookId);\n  const verseNumbers = new Set<number>();
   if (builtin) {
