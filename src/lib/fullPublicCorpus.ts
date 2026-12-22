@@ -88,10 +88,10 @@ export async function loadFullPublicCorpus(): Promise<FullCorpusResult> {
   const corpus = blankStore();
   const nkrv = parseJsonl(krv, "nkrv", "krv", corpus);
   const kjvCount = parseJsonl(kjv, "kjv", "kjv", corpus);
-  const gnt = parseJsonl(byz, "kjv", "byz", corpus);
-  // Keep Greek NT in the LXX translation slot because the reader switches that
-  // column to GNT in the New Testament. It is not an LXX reading.
-  for (const [book, chapters] of Object.entries(corpus.kjv)) {
+  const greekStore = blankStore();
+  const gnt = parseJsonl(byz, "kjv", "byz", greekStore);
+  // The reader uses the third column for LXX in the OT and Byzantine Greek NT in the NT.
+  for (const [book, chapters] of Object.entries(greekStore.kjv)) {
     if (BIBLE_BOOKS.find(b => b.id === book)?.testament !== "NT") continue;
     for (const [ch, verses] of Object.entries(chapters)) {
       for (const [v, value] of Object.entries(verses)) put(corpus, "lxx", book, Number(ch), Number(v), value);
