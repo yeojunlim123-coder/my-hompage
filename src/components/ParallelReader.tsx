@@ -7,8 +7,6 @@ import {
   NoteIcon,
   UploadIcon,
 } from "@/components/Icons";
-import { BUILTIN_CHAPTERS } from "@/data/corpus";
-import { getBookById } from "@/data/books";
 import { transliterateGreek } from "@/lib/transliterate";
 import {
   BookMeta,
@@ -183,22 +181,6 @@ export default function ParallelReader({
           </div>
         </div>
 
-        <div className="quick-jump-chips" aria-label="기본 수록 본문 바로가기">
-          {BUILTIN_CHAPTERS.map((ch) => {
-            const meta = getBookById(ch.bookId);
-            const isCurrent = ch.bookId === book.id && ch.chapter === chapter;
-            return (
-              <button
-                key={`${ch.bookId}-${ch.chapter}`}
-                type="button"
-                className={`quick-chip ${isCurrent ? "current" : ""}`}
-                onClick={() => onJumpTo(ch.bookId, ch.chapter)}
-              >
-                {meta?.koAbbr ?? ch.bookId} {ch.chapter}장
-              </button>
-            );
-          })}
-        </div>
       </section>
 
       {chapterData.verses.length === 0 ? (
