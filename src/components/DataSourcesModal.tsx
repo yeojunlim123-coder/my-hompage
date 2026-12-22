@@ -111,13 +111,13 @@ export default function DataSourcesModal({
             <strong>저작권 및 출처 안내 (개역한글 · KJV · 칠십인경)</strong>
             <ul style={{ marginTop: "6px", paddingLeft: "18px", display: "flex", flexDirection: "column", gap: "4px" }}>
               <li>
-                <strong>개역한글판(KRV)</strong>의 저작권은 <strong>대한성서공회</strong>에 있습니다. 인터넷선교회 등 외부 성경 사이트에 게시된 본문이라도 출처 표기만으로 전체 성경 텍스트를 앱에 무단 복제·재배포하는 것은 저작권법상 허용되지 않습니다.
+                <strong>개역한글(1961)</strong>은 crizin/bible-db가 대한성서공회 성경을 바탕으로 공개한 자료를 사용합니다. 저장소의 NOTICE에 명시된 출처와 이용 조건을 확인해 주세요.
               </li>
               <li>
-                따라서 이 앱은 저작권 준수를 위해 대표 샘플 구절(출처 표기)을 기본 제공하고, 사용자가 개인 연구용으로 합법적으로 보유한 JSON·TSV·텍스트 파일을 <strong>브라우저 로컬 저장소</strong>에 직접 불러와 전체 66권을 대조할 수 있도록 설계되었습니다. (서버 연동 시 <code>/api/bible</code> 환경변수 <code>BIBLE_API_URL</code> 사용 가능)
+                앱은 공개 데이터 원본에서 KRV·KJV·헬라어 신약 본문과 Rahlfs LXX를 자동으로 불러옵니다. 별도로 가져온 사용자 본문은 브라우저에 로컬 저장되며 공개 본문 위에 우선 적용됩니다.
               </li>
               <li>
-                <strong>KJV (1769)</strong> 및 <strong>칠십인경(LXX Rahlfs/Swete · Brenton 영문)</strong>은 저작권이 만료된 공개 도메인(Public Domain) 원문입니다.
+                <strong>KJV</strong> 및 <strong>Rahlfs 1935 LXX</strong> 원문은 각 원본 저장소의 라이선스·출처 안내를 따릅니다. LXX의 일부 책에는 복수 전승이 있으므로 이 뷰어는 현재 단일 표시 좌표로 수록된 읽기를 보여줍니다.
               </li>
             </ul>
           </div>
