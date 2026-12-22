@@ -207,8 +207,8 @@ export default function ParallelReader({
             {book.koName} {chapter}장 본문이 아직 비어 있습니다
           </h2>
           <p>
-            현재 앱에는 저작권 보호 준수를 위해 대표 샘플 장(창 1장, 시 1편, 시 23편, 사 7장·53장, 요 1장)이 내장되어 있습니다.
-            보유하신 성경 JSON/TSV 또는 텍스트 파일을 가져오시면 {book.koName} {chapter}장을 포함한 전체 66권을 3단 병렬로 바로 보실 수 있습니다.
+            이 장의 본문 데이터를 찾지 못했습니다. 원본 데이터의 장·절 체계 차이 또는 네트워크 연결 상태를 확인해 주세요.
+            개인적으로 보유한 본문 파일이 있다면 아래에서 추가로 가져올 수 있습니다.
           </p>
           <div style={{ display: "flex", justifyContent: "center", gap: "10px", flexWrap: "wrap" }}>
             <button type="button" className="primary-btn" onClick={onOpenDataModal}>
