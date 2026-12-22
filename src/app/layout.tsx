@@ -5,6 +5,7 @@ import {
   Noto_Sans_KR,
   Noto_Serif_KR,
 } from "next/font/google";
+import PwaRegister from "@/components/PwaRegister";
 import "./globals.css";
 
 const notoSerifKr = Noto_Serif_KR({
@@ -35,6 +36,18 @@ export const metadata: Metadata = {
   title: "삼중 대조 성경 | 개역개정 · KJV · 칠십인경(LXX)",
   description:
     "개역개정, King James Version(KJV), 그리고 헬라어 칠십인경(Septuagint, LXX)을 한 화면에서 구절 단위로 동시에 비교하고 묵상할 수 있는 Next.js 성경 연구 웹 애플리케이션입니다.",
+  applicationName: "삼중 대조 성경",
+  manifest: "/manifest.webmanifest",
+  themeColor: "#f8f7f3",
+  appleWebApp: {
+    capable: true,
+    title: "대조성경",
+    statusBarStyle: "default",
+  },
+  icons: {
+    icon: "/icon.svg",
+    apple: "/icon.svg",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -43,7 +56,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="ko"
       className={`${notoSerifKr.variable} ${notoSansKr.variable} ${crimsonPro.variable} ${gentiumPlus.variable}`}
     >
-      <body>{children}</body>
+      <body>
+        <PwaRegister />
+        {children}
+      </body>
     </html>
   );
 }
