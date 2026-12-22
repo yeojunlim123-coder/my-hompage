@@ -56,19 +56,38 @@ Do not assume that matching chapter and verse numbers mean the same text unit in
 
 ## Current application status
 
-The built-in corpus in `src/data/corpus.ts` is only a small sample. The current `nkrv`
-field contains legacy Korean sample text and must be replaced with verified KRV text before
-the UI is relabeled as KRV. The current import UI supports JSON and line-based text, but the
-entire KRV/LXX corpus has not yet been imported. Browser localStorage may also be too small
-for all three full corpora; a bulk import should use IndexedDB or another suitable storage
-layer rather than assuming the current localStorage quota is sufficient.
+The reader now loads the complete KRV 1961 and KJV JSONL corpora, the Rahlfs 1935
+LXX TSV, and the Byzantine Greek NT JSONL from their public source repositories at runtime.
+The existing internal `nkrv` storage key is retained for compatibility, but the displayed
+Korean edition is labelled KRV (개역한글), not 개역개정. User-imported local text takes
+precedence over the downloaded public corpus.
+
+The third column displays Rahlfs Greek in the Old Testament and the Byzantine Greek NT
+when the GNT display option is enabled. The Greek NT source is Byzantine/TR, not a modern
+critical edition such as NA28 or SBLGNT; it must be described accurately.
+
+Important limitations:
+- The LXX adapter maps the Protestant 39-book OT subset to the app's book IDs. LXX-only
+  books and additions (for example 1 Esdras, Wisdom, Sirach, Baruch, and Maccabees) are not
+  currently exposed as navigable books.
+- Parallel traditions in Joshua, Judges, Tobit and Daniel are collapsed to one displayed
+  reading at shared coordinates. The app's current verse schema cannot show the full
+  synoptic apparatus or preserve every variant separately.
+- LXX versification differs in Psalms and in books such as Ezra/Nehemiah, Esther and Daniel.
+  The current reader still displays shared numeric verse coordinates and does not yet
+  provide a complete scholarly versification map. Treat these passages as reference
+  comparisons, not guaranteed verse-for-verse alignments.
+- Corpus downloads require network access and the availability/CORS policy of the upstream
+  raw GitHub hosts. The app does not bundle multi-megabyte text files into the repository.
+- The current integration has not been production-built or exhaustively verse-count audited
+  in this editing environment.
 
 ## Required completion checks
 
-1. Verify all 66 KRV books, 1,189 chapters and verse counts against the source metadata.
+1. Audit all KRV/KJV/GNT/LXX source counts and add automated corpus integrity tests.
 2. Verify all 39 Protestant OT books against Rahlfs, while preserving LXX-only books and
    textual traditions as separate/unmapped data instead of silently dropping them.
-3. Add an explicit versification map and display source references for non-aligned LXX verses.
+3. Add explicit versification maps and display source references for non-aligned LXX verses.
 4. Store large corpora in IndexedDB; keep bookmarks, notes, highlights and settings intact.
 5. Run a production build and spot-check representative passages (Genesis 1, Psalms,
    Samuel/Kingdoms, Isaiah 7 and 53, Daniel, the Twelve, and John 1).
