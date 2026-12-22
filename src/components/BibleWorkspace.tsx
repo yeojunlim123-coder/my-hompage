@@ -105,6 +105,7 @@ function BibleWorkspaceClient() {
         if (!active) return;
         console.error("Full Bible corpus failed to load", error);
         setCorpusLoadState("error");
+        setToast("전체 성경 본문을 불러오지 못했습니다. 네트워크 연결을 확인하거나 본문·출처에서 파일을 가져와 주세요.");
       });
     return () => { active = false; };
   }, []);
