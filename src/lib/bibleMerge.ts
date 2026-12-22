@@ -52,7 +52,6 @@ export function resolveChapterData(
     };
   });
 
-  const book = getBookById(bookId);
   const defaultNote =
     book?.testament === "OT"
       ? getLxxPsalmNote(bookId, chapter)
