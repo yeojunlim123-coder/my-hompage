@@ -1,0 +1,22 @@
+{
+  "id": "/",
+  "name": "삼중 대조 성경",
+  "short_name": "대조성경",
+  "description": "개역한글·KJV·칠십인경을 함께 읽고 비교하는 성경 연구 앱",
+  "lang": "ko-KR",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#f8f7f3",
+  "theme_color": "#f8f7f3",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
