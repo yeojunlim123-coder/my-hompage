@@ -86,7 +86,7 @@ export async function loadFullPublicCorpus(): Promise<FullCorpusResult> {
     getText(SOURCES.krv), getText(SOURCES.kjv), getText(SOURCES.byz), getText(SOURCES.lxx),
   ]);
   const corpus = blankStore();
-  const nkrv = parseJsonl(krv, "nkrv", "krv", corpus);
+  const nkrv = parseJsonl(krv, "nkrv", "holybible", corpus);
   const kjvCount = parseJsonl(kjv, "kjv", "kjv", corpus);
   const greekStore = blankStore();
   const gnt = parseJsonl(byz, "kjv", "byz", greekStore);
