@@ -6,7 +6,7 @@ export type ViewMode = "parallel" | "stacked";
 
 export type ThemeMode = "paper" | "sepia" | "night";
 
-export type HighlightColor = "gold" | "sage" | "sky" | "rose";
+export type HighlightColor = "gold" | "sage" | "sky" | "rose" | "orange";
 
 export interface BookMeta {
   id: string; // e.g., "GEN", "PSA", "JHN"
