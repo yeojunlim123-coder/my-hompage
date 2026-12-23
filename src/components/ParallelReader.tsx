@@ -43,6 +43,7 @@ const HIGHLIGHT_COLORS: { key: HighlightColor; label: string }[] = [
   { key: "sage", label: "세이지 하이라이트" },
   { key: "sky", label: "하늘 하이라이트" },
   { key: "rose", label: "로즈 하이라이트" },
+  { key: "orange", label: "주황색 하이라이트" },
 ];
 
 export default function ParallelReader({
