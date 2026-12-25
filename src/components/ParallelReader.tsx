@@ -121,8 +121,8 @@ export default function ParallelReader({
         }
         setHebrewByVerse(parsed);
       })
-      .catch((error) => {
-        if (error.name !== "AbortError") setHebrewByVerse({});
+      .catch((error: unknown) => {
+        if (!(error instanceof Error && error.name === "AbortError")) setHebrewByVerse({});
       });
     return () => controller.abort();
   }, [book.id, book.testament, chapter]);
