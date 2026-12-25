@@ -68,7 +68,7 @@ const GREEK_KOREAN_TERMS: GreekKoreanTerm[] = [
   { korean: "생각", greek: "νοῦς", transliteration: "누스", stems: ["νου", "νοι"] },
   { korean: "양심", greek: "συνείδησις", transliteration: "쉬네이데시스", stems: ["συνειδη"] },
   { korean: "몸", greek: "σῶμα", transliteration: "소마", stems: ["σωματ", "σωμα"] },
-  { korean: "육체", greek: "σάρξ", transliteration: "사르크스", stems: ["σαρκ"] },
+  { korean: "육체", greek: "σάρξ", transliteration: "사륵스(사르크스)", stems: ["σαρκ"] },
   { korean: "지체", greek: "μέλος", transliteration: "멜로스", stems: ["μελ"] },
   { korean: "지혜", greek: "σοφία", transliteration: "소피아", stems: ["σοφι"] },
   { korean: "슬기", greek: "φρόνησις", transliteration: "프로네시스", stems: ["φρονησ"] },
