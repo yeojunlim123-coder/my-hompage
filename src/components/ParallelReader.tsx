@@ -54,37 +54,48 @@ type GreekKoreanTerm = { korean: string; greek: string; transliteration: string;
 // 한국어 번역어와 같은 절 안에 실제 등장하는 헬라어 어휘를 연결한다.
 // 원문에 형태소 태그가 없는 자료이므로 절 단위 문맥 연결이며, 단어 단위 직역 대응을 보장하지 않는다.
 const GREEK_KOREAN_TERMS: GreekKoreanTerm[] = [
-  { korean: "마음", greek: "καρδία", transliteration: "카르디아", stems: ["καρδι"] },
+  { korean: "사람", greek: "ἄνθρωπος", transliteration: "안드로포스", stems: ["ανθρωπ"] },
+  { korean: "남자", greek: "ἀνήρ", transliteration: "아네르", stems: ["ανδρ"] },
+  { korean: "남편", greek: "ἀνήρ", transliteration: "아네르", stems: ["ανδρ"] },
+  { korean: "여자", greek: "γυνή", transliteration: "귀네", stems: ["γυναικ", "γυν"] },
+  { korean: "아내", greek: "γυνή", transliteration: "귀네", stems: ["γυναικ", "γυν"] },
   { korean: "영", greek: "πνεῦμα", transliteration: "프뉴마", stems: ["πνευματ", "πνευμα"] },
   { korean: "혼", greek: "ψυχή", transliteration: "프쉬케", stems: ["ψυχ"] },
+  { korean: "영혼", greek: "ψυχή", transliteration: "프쉬케", stems: ["ψυχ"] },
   { korean: "생명", greek: "ψυχή", transliteration: "프쉬케", stems: ["ψυχ"] },
   { korean: "생명", greek: "ζωή", transliteration: "조에", stems: ["ζω"] },
+  { korean: "마음", greek: "καρδία", transliteration: "카르디아", stems: ["καρδι"] },
   { korean: "생각", greek: "νοῦς", transliteration: "누스", stems: ["νου", "νοι"] },
-  { korean: "양심", greek: "συνείδησις", transliteration: "쉬네이데시스", stems: ["συνειδησ"] },
+  { korean: "양심", greek: "συνείδησις", transliteration: "쉬네이데시스", stems: ["συνειδη"] },
   { korean: "몸", greek: "σῶμα", transliteration: "소마", stems: ["σωματ", "σωμα"] },
   { korean: "육체", greek: "σάρξ", transliteration: "사르크스", stems: ["σαρκ"] },
-  { korean: "사람", greek: "ἄνθρωπος", transliteration: "안드로포스", stems: ["ανθρωπ"] },
+  { korean: "지체", greek: "μέλος", transliteration: "멜로스", stems: ["μελ"] },
   { korean: "지혜", greek: "σοφία", transliteration: "소피아", stems: ["σοφι"] },
+  { korean: "슬기", greek: "φρόνησις", transliteration: "프로네시스", stems: ["φρονησ"] },
   { korean: "분별", greek: "φρόνησις", transliteration: "프로네시스", stems: ["φρονησ"] },
   { korean: "지식", greek: "γνῶσις", transliteration: "그노시스", stems: ["γνωσ"] },
+  { korean: "앎", greek: "γνῶσις", transliteration: "그노시스", stems: ["γνωσ"] },
   { korean: "깨달음", greek: "ἐπίγνωσις", transliteration: "에피그노시스", stems: ["επιγνωσ"] },
   { korean: "총명", greek: "σύνεσις", transliteration: "쉬네시스", stems: ["συνεσ"] },
-  { korean: "앎", greek: "ἐπιστήμη", transliteration: "에피스테메", stems: ["επιστημ"] },
+  { korean: "이해", greek: "σύνεσις", transliteration: "쉬네시스", stems: ["συνεσ"] },
+  { korean: "이해력", greek: "σύνεσις", transliteration: "쉬네시스", stems: ["συνεσ"] },
+  { korean: "지혜", greek: "ἐπιστήμων", transliteration: "에피스테몬", stems: ["επιστημον"] },
 ];
-
 function normalizeGreekWord(word: string): string {
   return word.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^\u0370-\u03ff]/g, "");
 }
 
 function findGreekTermsInVerse(greekText?: string): GreekKoreanTerm[] {
   if (!greekText) return [];
-  const words = greekText.split(/\s+/).map(normalizeGreekWord).filter(Boolean);
+  const surfaces = greekText.split(/\s+/).map((surface) => ({
+    surface: surface.replace(/^[^\u0370-\u03ff]+|[^\u0370-\u03ff]+$/g, ""),
+    normalized: normalizeGreekWord(surface),
+  })).filter((item) => item.normalized);
   return GREEK_KOREAN_TERMS.flatMap((term) => {
-    const matched = (greekText ?? "").split(/\\s+/).find((surface) => {
-      const word = normalizeGreekWord(surface);
-      return term.stems.some((stem) => word.includes(stem));
-    });
-    return matched ? [{ ...term, verseForm: matched.replace(/[.,;··:!?·]/g, "") }] : [];
+    const matched = surfaces.find(({ normalized }) =>
+      term.stems.some((stem) => normalized.includes(stem))
+    );
+    return matched ? [{ ...term, verseForm: matched.surface }] : [];
   });
 }
 
@@ -124,7 +135,7 @@ export default function ParallelReader({
 }: ParallelReaderProps) {
   const [editingNoteKey, setEditingNoteKey] = useState<string | null>(null);
   const [noteDraft, setNoteDraft] = useState<string>("");
-  const [originalMode, setOriginalMode] = useState<"off" | "tap" | "inline">("tap");
+  const [originalMode, setOriginalMode] = useState<"off" | "tap" | "inline">("inline");
   const [hebrewByVerse, setHebrewByVerse] = useState<Record<number, OriginalWord[]>>({});
   const [selectedOriginalWord, setSelectedOriginalWord] = useState<OriginalWordSelection | null>(null);
   const [showOriginalVerse, setShowOriginalVerse] = useState<Record<number, boolean>>({});
@@ -226,38 +237,13 @@ export default function ParallelReader({
     );
   };
 
-  const renderKoreanWithGreekAnnotations = (text: string, terms: GreekKoreanTerm[], verse: number) => {
+  const renderKoreanWithGreekAnnotations = (text: string, terms: GreekKoreanTerm[]) => {
     const pattern = new RegExp(`(${terms.map((term) => term.korean).sort((a, b) => b.length - a.length).join("|")})`, "g");
     return text.split(pattern).map((part, index) => {
       const term = terms.find((item) => item.korean === part);
       if (!term) return part;
-      const active = selectedGreekAnnotation?.verse === verse && selectedGreekAnnotation.term === term;
-      return (
-        <span className="greek-korean-annotation-wrap" key={index}>
-          <button
-            type="button"
-            className="greek-korean-annotation"
-            aria-label={`${part}, 헬라어 ${term.greek}`}
-            onClick={(event) => {
-              event.stopPropagation();
-              setSelectedGreekAnnotation(active ? null : { verse, term });
-            }}
-          >
-            {part}
-            {originalMode === "inline" && <span className="greek-inline-original"> ({term.greek})</span>}
-            {originalMode === "tap" && <span className="greek-annotation-marker">†</span>}
-          </button>
-          {originalMode === "tap" && active && (
-            <span className="greek-annotation-popover" role="status">
-              <strong>{term.greek}</strong>
-              <span>{term.transliteration}</span>
-              {term.verseForm && normalizeGreekWord(term.verseForm) !== normalizeGreekWord(term.greek) && (
-                <small className="greek-verse-form">본문 형태: {term.verseForm}</small>
-              )}
-            </span>
-          )}
-        </span>
-      );
+      // Korean word followed directly by the actual Greek form found in this verse.
+      return <span key={index}>{part} ({term.verseForm ?? term.greek})</span>;
     });
   };
 
@@ -267,7 +253,7 @@ export default function ParallelReader({
       return entry.nkrv ? (
         <p className="text-nkrv">
           {book.testament === "NT" && originalMode !== "off" && greekTerms.length
-            ? renderKoreanWithGreekAnnotations(entry.nkrv, greekTerms, entry.verse)
+            ? renderKoreanWithGreekAnnotations(entry.nkrv, greekTerms)
             : entry.nkrv}
         </p>
       ) : (
