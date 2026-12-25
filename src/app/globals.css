@@ -1231,3 +1231,59 @@ button {
   .original-language-toolbar { justify-content: flex-start; }
   .original-verse-panel { margin-left: 0; }
 }
+
+
+/* Greek vocabulary annotations inside Korean New Testament text */
+.greek-korean-annotation-wrap {
+  position: relative;
+  display: inline;
+}
+.greek-korean-annotation {
+  display: inline;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px dotted var(--accent-primary);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.greek-annotation-marker {
+  display: inline-block;
+  margin-left: 1px;
+  color: var(--accent-primary);
+  font-size: 0.68em;
+  vertical-align: super;
+}
+.greek-inline-original {
+  color: var(--accent-primary);
+  font-family: var(--grk-scripture);
+  font-size: 0.82em;
+  white-space: nowrap;
+}
+.greek-annotation-popover {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 7px);
+  z-index: 35;
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  padding: 7px 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-md);
+  white-space: nowrap;
+  font-size: 12px;
+  transform: translateX(-50%);
+}
+.greek-annotation-popover strong {
+  color: var(--accent-primary);
+  font-family: var(--grk-scripture);
+  font-size: 17px;
+}
+.greek-annotation-popover span {
+  color: var(--text-muted);
+}
