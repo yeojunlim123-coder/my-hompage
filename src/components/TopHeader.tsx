@@ -32,6 +32,7 @@ interface TopHeaderProps {
   onOpenStudyDrawer: () => void;
   onOpenDataModal: () => void;
   onOpenGreekLexicon: () => void;
+  onOpenHebrewLexicon: () => void;
   onUpdateSettings: (patch: Partial<ReaderSettings>) => void;
 }
 
@@ -61,6 +62,7 @@ export default function TopHeader({
   onOpenStudyDrawer,
   onOpenDataModal,
   onOpenGreekLexicon,
+  onOpenHebrewLexicon,
   onUpdateSettings,
 }: TopHeaderProps) {
   const toggleColumn = (key: TranslationKey) => {
@@ -196,6 +198,16 @@ export default function TopHeader({
               title="코이네 헬라어 인간론 어휘사전"
             >
               <span>헬라어 어휘사전</span>
+            </button>
+
+            <button
+              type="button"
+              id="open-hebrew-lexicon"
+              className="icon-btn"
+              onClick={onOpenHebrewLexicon}
+              title="성서 히브리어 과별 어휘사전"
+            >
+              <span>히브리어 어휘사전</span>
             </button>
 
             <button
