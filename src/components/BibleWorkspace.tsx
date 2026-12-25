@@ -3,6 +3,7 @@
 import React, { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import BookNavigatorModal from "@/components/BookNavigatorModal";
 import DataSourcesModal from "@/components/DataSourcesModal";
+import GreekHumanLexicon from "@/components/GreekHumanLexicon";
 import ParallelReader from "@/components/ParallelReader";
 import SearchModal from "@/components/SearchModal";
 import StudyDrawer from "@/components/StudyDrawer";
@@ -119,6 +120,7 @@ function BibleWorkspaceClient() {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isStudyOpen, setIsStudyOpen] = useState(false);
   const [isDataModalOpen, setIsDataModalOpen] = useState(false);
+  const [isGreekLexiconOpen, setIsGreekLexiconOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
 
   // Apply active theme to <html>
@@ -137,6 +139,7 @@ function BibleWorkspaceClient() {
         setIsSearchOpen(false);
         setIsStudyOpen(false);
         setIsDataModalOpen(false);
+        setIsGreekLexiconOpen(false);
       }
     };
     window.addEventListener("keydown", handleKeyDown);
@@ -360,6 +363,7 @@ function BibleWorkspaceClient() {
         onOpenSearch={() => setIsSearchOpen(true)}
         onOpenStudyDrawer={() => setIsStudyOpen(true)}
         onOpenDataModal={() => setIsDataModalOpen(true)}
+        onOpenGreekLexicon={() => setIsGreekLexiconOpen(true)}
         onUpdateSettings={handleUpdateSettings}
       />
 
@@ -432,6 +436,8 @@ function BibleWorkspaceClient() {
           onClose={() => setIsStudyOpen(false)}
         />
       )}
+
+      {isGreekLexiconOpen && <GreekHumanLexicon onClose={() => setIsGreekLexiconOpen(false)} />}
 
       {isDataModalOpen && (
         <DataSourcesModal
