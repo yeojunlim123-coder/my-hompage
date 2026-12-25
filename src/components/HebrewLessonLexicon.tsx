@@ -19,19 +19,24 @@ const raw: [number,string,string][] = [
 const lessons: Lesson[] = raw.map(([number,title,data])=>({number,title,items:data.split(";").map(x=>{const i=x.indexOf("|");return {hebrew:x.slice(0,i),meaning:x.slice(i+1)}})}));
 const transliteration = (word: string) => {
  const source=word.replace(/\\([^)]*\\)/g,"").replace(/[־]/g," ").trim();
- const consonants:Record<string,string>={א:"ʾ",ב:"b",ג:"g",ד:"d",ה:"h",ו:"w",ז:"z",ח:"ḥ",ט:"ṭ",י:"y",כ:"k",ך:"k",ל:"l",מ:"m",ם:"m",נ:"n",ן:"n",ס:"s",ע:"ʿ",פ:"p",ף:"p",צ:"ṣ",ץ:"ṣ",ק:"q",ר:"r",ש:"š",ת:"t"};
- const vowels:Record<string,string>={"ַ":"a","ָ":"ā","ֶ":"e","ֵ":"ē","ִ":"i","ֹ":"ō","ֻ":"u","ְ":"ĕ","ֱ":"ĕ","ֲ":"ă","ֳ":"ŏ"};
+ const consonants:Record<string,string>={א:"",ב:"b",ג:"g",ד:"d",ה:"h",ו:"v",ז:"z",ח:"ch",ט:"t",י:"y",כ:"kh",ך:"kh",ל:"l",מ:"m",ם:"m",נ:"n",ן:"n",ס:"s",ע:"",פ:"p",ף:"p",צ:"ts",ץ:"ts",ק:"q",ר:"r",ש:"sh",ת:"t"};
+ const vowels:Record<string,string>={"ַ":"a","ָ":"a","ֶ":"e","ֵ":"e","ִ":"i","ֹ":"o","ֻ":"u","ְ":"e","ֱ":"e","ֲ":"a","ֳ":"o"};
  let out="";
  for(let i=0;i<source.length;i++){
   const c=source[i];
   if(c===" "){out+=" ";continue;}
-  if(c==="ׁ"){out=out.slice(0,-1)+"š";continue;}
-  if(c==="ׂ"){out=out.slice(0,-1)+"ś";continue;}
-  if(consonants[c]!==undefined){out+=consonants[c];continue;}
+  if(c==="ׁ"){out=out.slice(0,-2)+"sh";continue;}
+  if(c==="ׂ"){out=out.slice(0,-2)+"s";continue;}
+  if(consonants[c]!==undefined){
+   // Vav and yod can function as vowel letters after a vowel.
+   if(c==="ו" && i>0 && /[ָֹֻ]/.test(source[i-1])) continue;
+   if(c==="י" && i>0 && /[ִֵֶ]/.test(source[i-1])) continue;
+   out+=consonants[c];continue;
+  }
   if(vowels[c]!==undefined){out+=vowels[c];continue;}
   if(c==="ּ"||c==="ֿ"||c==="ׇ"||/[\\u0591-\\u05AF]/.test(c)) continue;
  }
- return out.replace(/ʾ([aeiouāēīōū])/g,"$1").trim();
+ return out.replace(/(.)\\1+/g,"$1").trim();
 };
 const isNoun = (item:Item) => {
  const m=item.meaning;
@@ -49,7 +54,7 @@ export default function HebrewLessonLexicon({onClose}:{onClose:()=>void}) {
  const total=filtered.length;
  return <div className="modal-backdrop" onClick={onClose} role="dialog" aria-modal="true" aria-label="성서 히브리어 어휘사전"><div className="modal-panel greek-lexicon-panel" onClick={e=>e.stopPropagation()}>
  <div className="modal-header"><div><h2>부록 · 성서 히브리어 어휘사전</h2><p className="greek-lexicon-subtitle">명사형 어휘만 수록</p></div><button type="button" className="modal-close-btn" onClick={onClose} aria-label="닫기"><CloseIcon/></button></div>
- <div className="modal-body greek-lexicon-body"><div className="greek-lexicon-intro"><strong>읽기 안내</strong><p>히브리어 명사형 어휘를 중심으로 정리했습니다. 영어 학술식 로마자 음역과 한국어 뜻을 함께 표시합니다.</p></div>
+ <div className="modal-body greek-lexicon-body"><div className="greek-lexicon-intro"><strong>읽기 안내</strong><p>히브리어 명사형 어휘를 중심으로 정리했습니다. 영어 알파벳으로 표기한 발음 음역과 한국어 뜻을 함께 표시합니다.</p></div>
  <label className="greek-lexicon-search"><SearchIcon size={16}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="히브리어 · 영어 음역 · 뜻으로 검색"/></label>
  <div className="greek-lexicon-count">{total}개 어휘</div><div className="greek-lexicon-list">{groups.map(group=><section className="greek-lexicon-entry" key={group.category}><div className="greek-lexicon-entry-head"><div><h3>{group.category}</h3></div><span className="greek-lexicon-category">{group.items.length}개</span></div><div className="hebrew-vocab-grid">{group.items.map((item,i)=><div className="hebrew-vocab-row" key={group.category+"-"+i}><strong lang="he" dir="rtl">{item.hebrew}</strong><span><b>{transliteration(item.hebrew)}</b> · {item.meaning}</span></div>)}</div></section>)}</div></div></div></div>;
 }
