@@ -18,44 +18,38 @@ const raw: [number,string,string][] = [
 ];
 const lessons: Lesson[] = raw.map(([number,title,data])=>({number,title,items:data.split(";").map(x=>{const i=x.indexOf("|");return {hebrew:x.slice(0,i),meaning:x.slice(i+1)}})}));
 const transliteration = (word: string) => {
- const clean = word.replace(/\\([^)]*\\)/g, "").replace(/[־]/g, " ").trim();
- const consonants: Record<string,string> = {א:"",ב:"ㅂ",ג:"ㄱ",ד:"ㄷ",ה:"ㅎ",ו:"ㅂ",ז:"ㅈ",ח:"ㅎ",ט:"ㅌ",י:"ㅇ",כ:"ㅋ",ך:"ㅋ",ל:"ㄹ",מ:"ㅁ",ם:"ㅁ",נ:"ㄴ",ן:"ㄴ",ס:"ㅅ",ע:"",פ:"ㅍ",ף:"ㅍ",צ:"ㅊ",ץ:"ㅊ",ק:"ㅋ",ר:"ㄹ",ש:"ㅅ",ת:"ㅌ"};
- const vowels: Record<string,string> = {"ַ":"ㅏ","ָ":"ㅏ","ֶ":"ㅔ","ֵ":"ㅔ","ִ":"ㅣ","ֹ":"ㅗ","ֻ":"ㅜ","וּ":"ㅜ","ְ":"ㅡ"};
- const syllables:string[]=[];
- for(let i=0;i<clean.length;i++){
-  const c=clean[i];
-  if(c===" ") {syllables.push(" ");continue;}
-  if(!consonants[c] && consonants[c]!== "") continue;
-  let v="";
-  for(let j=i+1;j<clean.length && /[\u0591-\u05C7]/.test(clean[j]);j++){ if(vowels[clean[j]]) v=vowels[clean[j]]; }
-  const onset=consonants[c] ?? "";
-  if(v==="ㅏ") syllables.push(({ "ㄱ":"가","ㄷ":"다","ㅎ":"하","ㅂ":"바","ㅈ":"자","ㅌ":"타","ㅋ":"카","ㄹ":"라","ㅁ":"마","ㄴ":"나","ㅅ":"사","ㅍ":"파","ㅊ":"차","ㅇ":"아"} as Record<string,string>)[onset]||"아");
-  else if(v==="ㅔ") syllables.push(({ "ㄱ":"게","ㄷ":"데","ㅎ":"헤","ㅂ":"베","ㅈ":"제","ㅌ":"테","ㅋ":"케","ㄹ":"레","ㅁ":"메","ㄴ":"네","ㅅ":"세","ㅍ":"페","ㅊ":"체","ㅇ":"에"} as Record<string,string>)[onset]||"에");
-  else if(v==="ㅣ") syllables.push(({ "ㄱ":"기","ㄷ":"디","ㅎ":"히","ㅂ":"비","ㅈ":"지","ㅌ":"티","ㅋ":"키","ㄹ":"리","ㅁ":"미","ㄴ":"니","ㅅ":"시","ㅍ":"피","ㅊ":"치","ㅇ":"이"} as Record<string,string>)[onset]||"이");
-  else if(v==="ㅗ") syllables.push(({ "ㄱ":"고","ㄷ":"도","ㅎ":"호","ㅂ":"보","ㅈ":"조","ㅌ":"토","ㅋ":"코","ㄹ":"로","ㅁ":"모","ㄴ":"노","ㅅ":"소","ㅍ":"포","ㅊ":"초","ㅇ":"오"} as Record<string,string>)[onset]||"오");
-  else if(v==="ㅜ") syllables.push(({ "ㄱ":"구","ㄷ":"두","ㅎ":"후","ㅂ":"부","ㅈ":"주","ㅌ":"투","ㅋ":"쿠","ㄹ":"루","ㅁ":"무","ㄴ":"누","ㅅ":"수","ㅍ":"푸","ㅊ":"추","ㅇ":"우"} as Record<string,string>)[onset]||"우");
-  else syllables.push(({ "ㄱ":"크","ㄷ":"트","ㅎ":"흐","ㅂ":"브","ㅈ":"즈","ㅌ":"트","ㅋ":"크","ㄹ":"르","ㅁ":"므","ㄴ":"느","ㅅ":"스","ㅍ":"프","ㅊ":"츠","ㅇ":"으"} as Record<string,string>)[onset]||"");
+ const source=word.replace(/\\([^)]*\\)/g,"").replace(/[־]/g," ").trim();
+ const consonants:Record<string,string>={א:"ʾ",ב:"b",ג:"g",ד:"d",ה:"h",ו:"w",ז:"z",ח:"ḥ",ט:"ṭ",י:"y",כ:"k",ך:"k",ל:"l",מ:"m",ם:"m",נ:"n",ן:"n",ס:"s",ע:"ʿ",פ:"p",ף:"p",צ:"ṣ",ץ:"ṣ",ק:"q",ר:"r",ש:"š",ת:"t"};
+ const vowels:Record<string,string>={"ַ":"a","ָ":"ā","ֶ":"e","ֵ":"ē","ִ":"i","ֹ":"ō","ֻ":"u","ְ":"ĕ","ֱ":"ĕ","ֲ":"ă","ֳ":"ŏ"};
+ let out="";
+ for(let i=0;i<source.length;i++){
+  const c=source[i];
+  if(c===" "){out+=" ";continue;}
+  if(c==="ׁ"){out=out.slice(0,-1)+"š";continue;}
+  if(c==="ׂ"){out=out.slice(0,-1)+"ś";continue;}
+  if(consonants[c]!==undefined){out+=consonants[c];continue;}
+  if(vowels[c]!==undefined){out+=vowels[c];continue;}
+  if(c==="ּ"||c==="ֿ"||c==="ׇ"||/[\\u0591-\\u05AF]/.test(c)) continue;
  }
- return syllables.join("").replace(/\\s+/g," ").trim() || "음역 확인";
+ return out.replace(/ʾ([aeiouāēīōū])/g,"$1").trim();
 };
-const classify = (item: Item) => {
- const h=item.hebrew, m=item.meaning;
- if(/[א-ת]/.test(m) && /다윗|미리암|애굽|요나단|이스라엘|모세|유다|이삭|야곱|에서|롯|사무엘|솔로몬|에브라임|이세벨|드보라|아비멜렉|사라|헷|모압|바빌론/.test(m)) return "인명·지명";
- if(/^(~|for,|because|that|between)/.test(m) || /전치사|의문사|접속사/.test(m)) return "전치사·접속사·부사";
- if(/하다|되다|이다|가다|오다|보다|먹다|주다|부르다|기록하다|지키다|재판하다|쉬다|팔다|도망|불태우다|깨뜨리다|내려가다|걷다|펴다|믿다|살다|죽다|나가다|찾다|묻다|모으다|기뻐하다|두려워하다|거룩하다|배우다|생각하다|보내다|훔치다|싸우다|달아나다|후회하다|기대다|압제하다|소유하다|뿌리다|만족하다|분노하다/.test(m)) return "동사";
- if(/^(작은|짧은|완전한|거룩한|악한|살찐|무거운|좋은|상한|깨어진|가난한|남성|달콤한|늙은|낮은|낮아진|쓴)/.test(m)) return "형용사";
- return "명사";
+const isNoun = (item:Item) => {
+ const m=item.meaning;
+ if(/^(~|for,|because|that|between)/.test(m)) return false;
+ if(/^(작은|짧은|완전한|거룩한|악한|살찐|무거운|좋은|상한|깨어진|가난한|남성|달콤한|늙은|낮은|낮아진|쓴|두려워하는)/.test(m)) return false;
+ if(/^(부르짖다|쉬다|보다|팔다|지키다|기록하다|재판하다|지배하다|파괴하다|먹다|다스리다|일컫다|부르다|도망하다|주다|불태우다|되다|이다|내려가다|펴다|걷다|믿다|깨뜨리다|모으다|들어올리다|닫다|자르다|맺다|두려워하다|기뻐하다|살피다|조사하다|쫓아가다|벌하다|잊다|읽다|낭독하다|서다|압제하다|기대다|지지하다|찾다|묻다|제물을 잡다|거하다|훔치다|기다|꿈꾸다|발견하다|파묻다|중단하다|행하다|말하다|거룩하다|할 수 있다|작다|커지다|배우다|굶주리다|기뻐하다|의롭다|가득차다|다가가다|썩다|살다|소유하다|물려받다|생각하다|만족하다|분노하다|잡다|뿌리다|보내다|뻗다|달아나다|쫓아내다|싸우다|후회하다|숨기다|숨겨지다|부패되다|달다)$/.test(m)) return false;
+ if(/^(~까지|~(위)에|~때문에|~아래에|~하기 위해서|~하지 않도록|~이라고)/.test(m)) return false;
+ return true;
 };
-const categoryOrder=["인명·지명","명사","동사","형용사","전치사·접속사·부사"];
 export default function HebrewLessonLexicon({onClose}:{onClose:()=>void}) {
  const [query,setQuery]=useState("");
- const allItems=useMemo(()=>lessons.flatMap(l=>l.items),[]);
+ const allItems=useMemo(()=>lessons.flatMap(l=>l.items).filter(isNoun),[]);
  const filtered=useMemo(()=>allItems.filter(i=>[i.hebrew,i.meaning,transliteration(i.hebrew)].join(" ").toLowerCase().includes(query.trim().toLowerCase())),[allItems,query]);
- const groups=useMemo(()=>categoryOrder.map(category=>({category,items:filtered.filter(i=>classify(i)===category)})).filter(g=>g.items.length),[filtered]);
+ const groups=[{category:"명사형 어휘",items:filtered}];
  const total=filtered.length;
  return <div className="modal-backdrop" onClick={onClose} role="dialog" aria-modal="true" aria-label="성서 히브리어 어휘사전"><div className="modal-panel greek-lexicon-panel" onClick={e=>e.stopPropagation()}>
- <div className="modal-header"><div><h2>부록 · 성서 히브리어 어휘사전</h2><p className="greek-lexicon-subtitle">품사와 어휘 성격에 따라 분류</p></div><button type="button" className="modal-close-btn" onClick={onClose} aria-label="닫기"><CloseIcon/></button></div>
- <div className="modal-body greek-lexicon-body"><div className="greek-lexicon-intro"><strong>읽기 안내</strong><p>히브리어 원형과 한국어 음역, 뜻을 함께 표시했습니다. 음역은 읽기 편의를 위한 근사 표기이며, 정확한 발음은 원어 표기를 기준으로 확인해 주세요.</p></div>
- <label className="greek-lexicon-search"><SearchIcon size={16}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="히브리어 · 한국어 음역 · 뜻으로 검색"/></label>
+ <div className="modal-header"><div><h2>부록 · 성서 히브리어 어휘사전</h2><p className="greek-lexicon-subtitle">명사형 어휘만 수록</p></div><button type="button" className="modal-close-btn" onClick={onClose} aria-label="닫기"><CloseIcon/></button></div>
+ <div className="modal-body greek-lexicon-body"><div className="greek-lexicon-intro"><strong>읽기 안내</strong><p>히브리어 명사형 어휘를 중심으로 정리했습니다. 영어 학술식 로마자 음역과 한국어 뜻을 함께 표시합니다.</p></div>
+ <label className="greek-lexicon-search"><SearchIcon size={16}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="히브리어 · 영어 음역 · 뜻으로 검색"/></label>
  <div className="greek-lexicon-count">{total}개 어휘</div><div className="greek-lexicon-list">{groups.map(group=><section className="greek-lexicon-entry" key={group.category}><div className="greek-lexicon-entry-head"><div><h3>{group.category}</h3></div><span className="greek-lexicon-category">{group.items.length}개</span></div><div className="hebrew-vocab-grid">{group.items.map((item,i)=><div className="hebrew-vocab-row" key={group.category+"-"+i}><strong lang="he" dir="rtl">{item.hebrew}</strong><span><b>{transliteration(item.hebrew)}</b> · {item.meaning}</span></div>)}</div></section>)}</div></div></div></div>;
 }
