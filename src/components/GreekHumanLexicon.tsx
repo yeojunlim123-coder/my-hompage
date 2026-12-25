@@ -10,11 +10,12 @@ type LexiconEntry = {
   gloss: string;
   explanation: string;
   references: string;
-  category: "인간 전체" | "내적·영적 구성" | "외적·육체적 구성" | "지혜와 지식";
+  category: "인간 전체" | "내적·영적 구성" | "외적·육체적 구성" | "지혜와 지식" | "언어와 사유";
   note?: string;
 };
 
 const ENTRIES: LexiconEntry[] = [
+  { greek: "λόγος", transliteration: "로고스", lemma: "logos", gloss: "말, 말씀, 언어, 이성, 논리, 설명", explanation: "말하거나 표현된 내용, 전언·메시지, 설명·논증 또는 이성과 논리를 가리킬 수 있는 다의어이다. 요한복음 1장에서는 태초부터 하나님과 함께 계셨고 하나님이신 '말씀'을 가리키며, 성육신하신 예수 그리스도와 연결된다. 따라서 λόγος를 단순히 인간의 이성이나 논리로만 한정해서는 안 된다.", references: "요 1:1–3, 14; 요 1:18; 히 4:12", category: "언어와 사유", note: "문맥에 따라 일반적인 말·발언, 복음의 메시지, 논리적 설명, 하나님의 말씀 등으로 번역된다. 특히 요 1:1의 '말씀'은 요한복음의 기독론적 맥락에서 이해해야 한다." },
   { greek: "ἄνθρωπος", transliteration: "안드로포스", lemma: "anthrōpos", gloss: "사람, 인간", explanation: "성별을 특정하지 않고 인간 또는 사람을 가리키는 일반적인 명사. 문맥에 따라 인류, 개인, 특정 사람을 뜻한다.", references: "마 4:4; 롬 5:12; 엡 2:15", category: "인간 전체" },
   { greek: "ἀνήρ", transliteration: "아네르", lemma: "anēr", gloss: "남자, 남편", explanation: "성인 남성을 가리키며 혼인 문맥에서는 남편을 뜻한다. 문맥에 따라 사람을 가리키기도 한다.", references: "마 1:16; 눅 1:27; 엡 5:25", category: "인간 전체" },
   { greek: "γυνή", transliteration: "귀네", lemma: "gynē", gloss: "여자, 아내", explanation: "여성 또는 혼인 관계에서 아내를 가리킨다.", references: "마 1:20; 요 4:7; 엡 5:22", category: "인간 전체" },
@@ -35,7 +36,7 @@ const ENTRIES: LexiconEntry[] = [
   { greek: "ἐπιστήμων", transliteration: "에피스테몬", lemma: "epistēmōn", gloss: "지식 있는, 분별력 있는", explanation: "지식이나 이해가 있는 사람을 묘사하는 형용사이다.", references: "약 3:13", category: "지혜와 지식", note: "ἐπιστήμη(에피스테메, 체계적 지식)는 신약 정경에 명사형으로 나오지 않는다. 약 3:13에는 형용사 ἐπιστήμων이 사용된다." },
 ];
 
-const CATEGORIES = ["전체", "인간 전체", "내적·영적 구성", "외적·육체적 구성", "지혜와 지식"] as const;
+const CATEGORIES = ["전체", "인간 전체", "내적·영적 구성", "외적·육체적 구성", "지혜와 지식", "언어와 사유"] as const;
 
 export default function GreekHumanLexicon({ onClose }: { onClose: () => void }) {
   const [query, setQuery] = useState("");
