@@ -10,7 +10,7 @@ type LexiconEntry = {
   gloss: string;
   explanation: string;
   references: string;
-  category: "인간 전체" | "내적·영적 구성" | "외적·육체적 구성" | "지혜와 지식" | "언어와 사유";
+  category: "인간 전체" | "내적·영적 구성" | "외적·육체적 구성" | "지혜와 지식" | "언어와 사유" | "신앙과 실천";
   note?: string;
 };
 
@@ -34,9 +34,13 @@ const ENTRIES: LexiconEntry[] = [
   { greek: "ἐπίγνωσις", transliteration: "에피그노시스", lemma: "epignōsis", gloss: "온전한 지식, 깊은 앎", explanation: "강조된 인식 또는 깊이 있는 앎을 뜻한다. 하나님과 그리스도를 아는 지식에 사용되지만, 어원만으로 언제나 체험적·인격적 지식이라고 단정하지 않고 문맥을 함께 살펴야 한다.", references: "엡 1:17; 골 1:9–10; 벧후 1:2", category: "지혜와 지식" },
   { greek: "σύνεσις", transliteration: "쉬네시스", lemma: "synesis", gloss: "이해력, 총명, 통찰", explanation: "사실과 의미를 연결하여 이해하는 능력 또는 통찰을 가리킨다.", references: "막 12:33; 골 1:9; 딤후 2:7", category: "지혜와 지식" },
   { greek: "ἐπιστήμων", transliteration: "에피스테몬", lemma: "epistēmōn", gloss: "지식 있는, 분별력 있는", explanation: "지식이나 이해가 있는 사람을 묘사하는 형용사이다.", references: "약 3:13", category: "지혜와 지식", note: "ἐπιστήμη(에피스테메, 체계적 지식)는 신약 정경에 명사형으로 나오지 않는다. 약 3:13에는 형용사 ἐπιστήμων이 사용된다." },
+  { greek: "πίστις", transliteration: "피스티스", lemma: "pistis", gloss: "믿음, 신뢰, 신실함", explanation: "누군가를 신뢰하거나 어떤 사실을 믿는 것을 뜻한다. 신약에서는 하나님과 그리스도를 향한 믿음, 복음에 대한 신뢰, 신실함 등으로 사용되며 문맥에 따라 의미의 강조점이 달라진다.", references: "롬 1:17; 갈 2:16; 히 11:1", category: "신앙과 실천" },
+  { greek: "ἀρχή", transliteration: "아르케", lemma: "archē", gloss: "시작, 처음, 기원, 통치 권세", explanation: "시간이나 사건의 시작·기원을 가리키며, 복수형 또는 특정 문맥에서는 통치자나 권세를 뜻하기도 한다. 요한복음 1장에서는 태초라는 시간적 의미로 사용된다.", references: "요 1:1; 골 1:18; 엡 6:12", category: "언어와 사유" },
+  { greek: "χάρις", transliteration: "카리스", lemma: "charis", gloss: "은혜, 호의, 선물", explanation: "호의나 호의로 베푸는 선물을 뜻한다. 신약에서는 하나님께서 값없이 베푸시는 은혜를 나타내는 중요한 표현이며, 문맥에 따라 감사나 호의의 의미도 가진다.", references: "요 1:14, 17; 롬 3:24; 엡 2:8", category: "신앙과 실천" },
+  { greek: "προσευχή", transliteration: "프로슈케", lemma: "proseuchē", gloss: "기도", explanation: "하나님께 드리는 기도 또는 기도하는 행위를 가리키는 명사이다. 신약에서는 개인과 공동체의 기도를 모두 표현한다.", references: "마 21:13; 행 2:42; 빌 4:6", category: "신앙과 실천" },
 ];
 
-const CATEGORIES = ["전체", "인간 전체", "내적·영적 구성", "외적·육체적 구성", "지혜와 지식", "언어와 사유"] as const;
+const CATEGORIES = ["전체", "인간 전체", "내적·영적 구성", "외적·육체적 구성", "지혜와 지식", "언어와 사유", "신앙과 실천"] as const;
 
 export default function GreekHumanLexicon({ onClose }: { onClose: () => void }) {
   const [query, setQuery] = useState("");
@@ -53,14 +57,14 @@ export default function GreekHumanLexicon({ onClose }: { onClose: () => void }) 
         <div className="modal-header">
           <div>
             <h2>부록 · 코이네 헬라어 어휘사전</h2>
-            <p className="greek-lexicon-subtitle">인간론 · 신약성경 주요 어휘</p>
+            <p className="greek-lexicon-subtitle">인간론 · 신앙과 실천 · 신약성경 주요 어휘</p>
           </div>
           <button type="button" className="modal-close-btn" onClick={onClose} aria-label="닫기"><CloseIcon /></button>
         </div>
         <div className="modal-body greek-lexicon-body">
           <div className="greek-lexicon-intro">
             <strong>읽기 안내</strong>
-            <p>아래 어휘는 인간 전체와 내적·외적 구성, 지혜와 지식에 관련된 주요 헬라어 단어를 정리한 참고 부록입니다. 각 단어의 의미는 문맥에 따라 달라지며, 이 분류가 인간을 서로 분리된 실체로 나눈다는 뜻은 아닙니다.</p>
+            <p>아래 어휘는 인간 전체와 내적·외적 구성, 지혜와 지식, 신앙과 실천에 관련된 주요 헬라어 단어를 정리한 참고 부록입니다. 각 단어의 의미는 문맥에 따라 달라지며, 이 분류가 인간을 서로 분리된 실체로 나눈다는 뜻은 아닙니다.</p>
           </div>
           <label className="greek-lexicon-search">
             <SearchIcon size={16} />
