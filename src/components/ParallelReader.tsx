@@ -49,7 +49,7 @@ const OSHB_BOOK_CODES: Record<string, string> = {
 type OriginalWord = { text: string; lemma?: string; morph?: string };
 type OriginalWordSelection = OriginalWord & { verse: number; language: "히브리어" | "헬라어" };
 
-type GreekKoreanTerm = { korean: string; greek: string; transliteration: string; stems: string[] };
+type GreekKoreanTerm = { korean: string; greek: string; transliteration: string; stems: string[]; verseForm?: string };
 
 // 한국어 번역어와 같은 절 안에 실제 등장하는 헬라어 어휘를 연결한다.
 // 원문에 형태소 태그가 없는 자료이므로 절 단위 문맥 연결이며, 단어 단위 직역 대응을 보장하지 않는다.
@@ -79,9 +79,13 @@ function normalizeGreekWord(word: string): string {
 function findGreekTermsInVerse(greekText?: string): GreekKoreanTerm[] {
   if (!greekText) return [];
   const words = greekText.split(/\s+/).map(normalizeGreekWord).filter(Boolean);
-  return GREEK_KOREAN_TERMS.filter((term) =>
-    words.some((word) => term.stems.some((stem) => word.startsWith(stem)))
-  );
+  return GREEK_KOREAN_TERMS.flatMap((term) => {
+    const matched = (greekText ?? "").split(/\\s+/).find((surface) => {
+      const word = normalizeGreekWord(surface);
+      return term.stems.some((stem) => word.includes(stem));
+    });
+    return matched ? [{ ...term, verseForm: matched.replace(/[.,;··:!?·]/g, "") }] : [];
+  });
 }
 
 function morphologyLabel(code?: string): string {
@@ -247,6 +251,9 @@ export default function ParallelReader({
             <span className="greek-annotation-popover" role="status">
               <strong>{term.greek}</strong>
               <span>{term.transliteration}</span>
+              {term.verseForm && normalizeGreekWord(term.verseForm) !== normalizeGreekWord(term.greek) && (
+                <small className="greek-verse-form">본문 형태: {term.verseForm}</small>
+              )}
             </span>
           )}
         </span>
