@@ -1424,3 +1424,17 @@ button {
   .greek-lexicon-entry { padding: 12px; }
   .greek-lexicon-entry-head { flex-direction: column; gap: 4px; }
 }
+
+
+/* Verse highlight is confined to Korean scripture glyphs, preserving the reader layout. */
+.verse-text-highlight {
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding: 0 0.08em;
+  border-radius: 0.08em;
+}
+.verse-text-highlight.hl-text-gold { background: var(--hl-gold); }
+.verse-text-highlight.hl-text-sage { background: var(--hl-sage); }
+.verse-text-highlight.hl-text-sky { background: var(--hl-sky); }
+.verse-text-highlight.hl-text-rose { background: var(--hl-rose); }
+.verse-text-highlight.hl-text-orange { background: var(--hl-orange); }
