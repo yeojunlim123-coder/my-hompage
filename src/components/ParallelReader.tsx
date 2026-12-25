@@ -310,9 +310,18 @@ export default function ParallelReader({
         </div>
         <div className="original-language-toolbar" aria-label="원어 표시 설정">
           <span className="original-language-label">원어</span>
-          <button type="button" className={originalMode === "off" ? "active" : ""} onClick={() => { setOriginalMode("off"); setSelectedOriginalWord(null); setSelectedGreekAnnotation(null); }}>{book.testament === "NT" ? "헬라어 숨김" : "숨김"}</button>
-          <button type="button" className={originalMode === "tap" ? "active" : ""} onClick={() => setOriginalMode("tap")}>{book.testament === "NT" ? "단어 팝업" : "원문 보기"}</button>
-          <button type="button" className={originalMode === "inline" ? "active" : ""} onClick={() => setOriginalMode("inline")}>{book.testament === "NT" ? "괄호 병기" : "전체 병기"}</button>
+          {book.testament === "NT" ? (
+            <>
+              <button type="button" className={originalMode === "off" ? "active" : ""} onClick={() => setOriginalMode("off")}>헬라어 숨김</button>
+              <button type="button" className={originalMode !== "off" ? "active" : ""} onClick={() => setOriginalMode("inline")}>괄호 표시</button>
+            </>
+          ) : (
+            <>
+              <button type="button" className={originalMode === "off" ? "active" : ""} onClick={() => { setOriginalMode("off"); setSelectedOriginalWord(null); }}>숨김</button>
+              <button type="button" className={originalMode === "tap" ? "active" : ""} onClick={() => setOriginalMode("tap")}>원문 보기</button>
+              <button type="button" className={originalMode === "inline" ? "active" : ""} onClick={() => setOriginalMode("inline")}>전체 병기</button>
+            </>
+          )}
         </div>
       </section>
 
