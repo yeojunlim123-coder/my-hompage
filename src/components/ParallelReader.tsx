@@ -73,12 +73,12 @@ const GREEK_KOREAN_TERMS: GreekKoreanTerm[] = [
 ];
 
 function normalizeGreekWord(word: string): string {
-  return word.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase().replace(/[^\\u0370-\\u03ff]/g, "");
+  return word.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^\u0370-\u03ff]/g, "");
 }
 
 function findGreekTermsInVerse(greekText?: string): GreekKoreanTerm[] {
   if (!greekText) return [];
-  const words = greekText.split(/\\s+/).map(normalizeGreekWord).filter(Boolean);
+  const words = greekText.split(/\s+/).map(normalizeGreekWord).filter(Boolean);
   return GREEK_KOREAN_TERMS.filter((term) =>
     words.some((word) => term.stems.some((stem) => word.startsWith(stem)))
   );
