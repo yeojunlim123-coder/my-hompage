@@ -109,11 +109,11 @@ export default function ParallelReader({
         const verses = Array.from(document.getElementsByTagNameNS("*", "verse"));
         for (const verseNode of verses) {
           const osisId = verseNode.getAttribute("osisID") ?? "";
-          const match = osisId.match(/\\.(\\d+)\\.(\\d+)$/);
+          const match = osisId.match(/\.(\d+)\.(\d+)$/);
           if (!match || Number(match[1]) !== chapter) continue;
           const verseNumber = Number(match[2]);
           const words = Array.from(verseNode.getElementsByTagNameNS("*", "w")).map((node) => ({
-            text: (node.textContent ?? "").trim(),
+            text: (node.textContent ?? "").trim().replace(/\//g, ""),
             lemma: node.getAttribute("lemma") ?? undefined,
             morph: node.getAttribute("morph") ?? undefined,
           })).filter((word) => word.text);
@@ -370,8 +370,8 @@ export default function ParallelReader({
                         <>
                           <div className="original-verse-heading">헬라어 원문 · Byzantine GNT</div>
                           <div className="original-word-list" dir="ltr">
-                            {(entry.gnt ?? entry.lxx ?? "").split(/(\\s+)/).filter(Boolean).map((token, index) => (
-                              /^\\s+$/.test(token) ? token : (
+                            {(entry.gnt ?? entry.lxx ?? "").split(/(\s+)/).filter(Boolean).map((token, index) => (
+                              /^\s+$/.test(token) ? token : (
                                 <button key={index} type="button" className={selectedOriginalWord?.verse === entry.verse && selectedOriginalWord.text === token ? "original-word selected" : "original-word"} onClick={() => setSelectedOriginalWord({ text: token, verse: entry.verse, language: "헬라어" })}>{token}</button>
                               )
                             ))}
@@ -518,7 +518,7 @@ export default function ParallelReader({
 
       <footer className="attribution-footer">
         <div>
-          <strong>출처 및 저작권 표기:</strong> {settings.nkrvAttributionLabel} · KJV (1769 Public Domain) · Septuagint LXX & Brenton (Public Domain)
+          <strong>출처 및 저작권 표기:</strong> {settings.nkrvAttributionLabel} · KJV (1769 Public Domain) · Septuagint LXX & Brenton (Public Domain) · Open Scriptures Hebrew Bible Project (OSHB, CC BY 4.0)
         </div>
         <button type="button" className="secondary-btn" onClick={onOpenDataModal}>
           본문 추가 가져오기 / 출처 설정
