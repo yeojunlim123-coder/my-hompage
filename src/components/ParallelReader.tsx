@@ -368,15 +368,22 @@ export default function ParallelReader({
                         </>
                       ) : (
                         <>
-                          <div className="original-verse-heading">헬라어 원문 · Byzantine GNT</div>
-                          <div className="original-word-list" dir="ltr">
-                            {(entry.gnt ?? entry.lxx ?? "").split(/(\s+)/).filter(Boolean).map((token, index) => (
-                              /^\s+$/.test(token) ? token : (
-                                <button key={index} type="button" className={selectedOriginalWord?.verse === entry.verse && selectedOriginalWord.text === token ? "original-word selected" : "original-word"} onClick={() => setSelectedOriginalWord({ text: token, verse: entry.verse, language: "헬라어" })}>{token}</button>
-                              )
-                            ))}
-                            {!(entry.gnt ?? entry.lxx) && <span className="original-loading">이 절의 헬라어 원문 데이터가 아직 없습니다.</span>}
-                          </div>
+                          {originalMode === "tap" && !showOriginalVerse[entry.verse] ? (
+                            <button type="button" className="original-reveal-btn" onClick={() => setShowOriginalVerse((prev) => ({ ...prev, [entry.verse]: true }))}>헬라어 원문 보기</button>
+                          ) : (
+                            <>
+                              <div className="original-verse-heading">헬라어 원문 · Byzantine GNT</div>
+                              <div className="original-word-list" dir="ltr">
+                                {(entry.gnt ?? entry.lxx ?? "").split(/(\s+)/).filter(Boolean).map((token, index) => (
+                                  /^\s+$/.test(token) ? token : (
+                                    <button key={index} type="button" className={selectedOriginalWord?.verse === entry.verse && selectedOriginalWord.text === token ? "original-word selected" : "original-word"} onClick={() => setSelectedOriginalWord({ text: token, verse: entry.verse, language: "헬라어" })}>{token}</button>
+                                  )
+                                ))}
+                                {!(entry.gnt ?? entry.lxx) && <span className="original-loading">이 절의 헬라어 원문 데이터가 아직 없습니다.</span>}
+                              </div>
+                              {originalMode === "tap" && <button type="button" className="original-reveal-btn" onClick={() => setShowOriginalVerse((prev) => ({ ...prev, [entry.verse]: false }))}>원문 접기</button>}
+                            </>
+                          )}
                         </>
                       )}
                       {selectedOriginalWord?.verse === entry.verse && (
