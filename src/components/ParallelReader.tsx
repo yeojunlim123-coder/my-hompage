@@ -245,7 +245,7 @@ export default function ParallelReader({
       // Apply the highlight to Korean text only; keep the Greek annotation unhighlighted.
       return <React.Fragment key={index}>
         <span className={highlightClass}>{part}</span>{" "}
-        <span className="greek-inline-original">{term.verseForm ?? term.greek}</span>
+        <span className="greek-inline-original" title={term.greek}>{term.transliteration} · {term.verseForm ?? term.greek}</span>
       </React.Fragment>;
     });
   };
