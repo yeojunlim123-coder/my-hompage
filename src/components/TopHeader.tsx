@@ -31,6 +31,7 @@ interface TopHeaderProps {
   onOpenSearch: () => void;
   onOpenStudyDrawer: () => void;
   onOpenDataModal: () => void;
+  onOpenGreekLexicon: () => void;
   onUpdateSettings: (patch: Partial<ReaderSettings>) => void;
 }
 
@@ -59,6 +60,7 @@ export default function TopHeader({
   onOpenSearch,
   onOpenStudyDrawer,
   onOpenDataModal,
+  onOpenGreekLexicon,
   onUpdateSettings,
 }: TopHeaderProps) {
   const toggleColumn = (key: TranslationKey) => {
@@ -184,6 +186,16 @@ export default function TopHeader({
               <BookmarkIcon size={15} />
               <span>연구노트</span>
               {studyCount > 0 && <span className="badge-count">{studyCount}</span>}
+            </button>
+
+            <button
+              type="button"
+              id="open-greek-lexicon"
+              className="icon-btn"
+              onClick={onOpenGreekLexicon}
+              title="코이네 헬라어 인간론 어휘사전"
+            >
+              <span>헬라어 어휘사전</span>
             </button>
 
             <button
