@@ -1,4 +1,4 @@
-const CACHE_NAME = "bible-pwa-v1";
+const CACHE_NAME = "bible-pwa-v2";
 const APP_SHELL = ["/", "/manifest.webmanifest", "/icon.svg"];
 
 self.addEventListener("install", (event) => {
