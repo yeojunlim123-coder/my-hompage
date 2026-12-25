@@ -254,37 +254,6 @@ export default function ParallelReader({
     });
   };
 
-  const renderCellBody = (col: TranslationKey, entry: VerseEntry) => {")).sort((a, b) => b.length - a.length).join("|")})`, "g");
-    return text.split(pattern).map((part, index) => {
-      const term = terms.find((item) => item.korean === part);
-      if (!term) return part;
-      const active = selectedGreekAnnotation?.verse === verse && selectedGreekAnnotation.term === term;
-      return (
-        <span className="greek-korean-annotation-wrap" key={index}>
-          <button
-            type="button"
-            className="greek-korean-annotation"
-            aria-label={`${part}, 헬라어 ${term.greek}`}
-            onClick={(event) => {
-              event.stopPropagation();
-              setSelectedGreekAnnotation(active ? null : { verse, term });
-            }}
-          >
-            {part}
-            {originalMode === "inline" && <span className="greek-inline-original"> ({term.greek})</span>}
-            {originalMode === "tap" && <span className="greek-annotation-marker">†</span>}
-          </button>
-          {originalMode === "tap" && active && (
-            <span className="greek-annotation-popover" role="status">
-              <strong>{term.greek}</strong>
-              <span>{term.transliteration}</span>
-            </span>
-          )}
-        </span>
-      );
-    });
-  };
-
   const renderCellBody = (col: TranslationKey, entry: VerseEntry) => {
     if (col === "nkrv") {
       const greekTerms = book.testament === "NT" ? findGreekTermsInVerse(entry.gnt) : [];
