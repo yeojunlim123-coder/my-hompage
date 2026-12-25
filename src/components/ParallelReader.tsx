@@ -80,6 +80,11 @@ const GREEK_KOREAN_TERMS: GreekKoreanTerm[] = [
   { korean: "이해", greek: "σύνεσις", transliteration: "쉬네시스", stems: ["συνεσ"] },
   { korean: "이해력", greek: "σύνεσις", transliteration: "쉬네시스", stems: ["συνεσ"] },
   { korean: "지혜", greek: "ἐπιστήμων", transliteration: "에피스테몬", stems: ["επιστημον"] },
+  { korean: "믿음", greek: "πίστις", transliteration: "피스티스", stems: ["πιστ"] },
+  { korean: "근원", greek: "ἀρχή", transliteration: "아르케", stems: ["αρχ"] },
+  { korean: "시작", greek: "ἀρχή", transliteration: "아르케", stems: ["αρχ"] },
+  { korean: "은혜", greek: "χάρις", transliteration: "카리스", stems: ["χαριτ", "χαρι"] },
+  { korean: "기도", greek: "προσευχή", transliteration: "프로슈케", stems: ["προσευχ"] },
 ];
 function normalizeGreekWord(word: string): string {
   return word.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^\u0370-\u03ff]/g, "");
