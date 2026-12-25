@@ -416,7 +416,7 @@ export default function ParallelReader({
                           <span className="verse-num">{entry.verse}</span>
                           <div className="verse-body-wrap">
                             <span className="stacked-label">{colMeta[col].title}</span>
-                            {renderCellBody(col, entry)}
+                            {renderCellBody(col, entry, highlight)}
                           </div>
                         </div>
                       ))}
