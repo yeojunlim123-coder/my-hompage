@@ -1438,3 +1438,11 @@ button {
 .verse-text-highlight.hl-text-sky { background: var(--hl-sky); }
 .verse-text-highlight.hl-text-rose { background: var(--hl-rose); }
 .verse-text-highlight.hl-text-orange { background: var(--hl-orange); }
+
+
+/* Hebrew lesson vocabulary appendix */
+.hebrew-vocab-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; margin-top: 12px; border-top: 1px solid var(--line, rgba(120,110,90,.18)); }
+.hebrew-vocab-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-width: 0; padding: 10px 12px; border-bottom: 1px solid var(--line, rgba(120,110,90,.14)); }
+.hebrew-vocab-row strong { font-family: "Times New Roman", serif; font-size: 1.2rem; line-height: 1.6; white-space: nowrap; }
+.hebrew-vocab-row span { font-size: .9rem; text-align: right; color: var(--muted, #777); }
+@media (max-width: 560px) { .hebrew-vocab-grid { grid-template-columns: 1fr; } }
