@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   BookmarkIcon,
   CopyIcon,
@@ -38,6 +38,26 @@ interface ParallelReaderProps {
   onOpenDataModal: () => void;
 }
 
+const OSHB_BOOK_CODES: Record<string, string> = {
+  GEN:"Gen", EXO:"Exod", LEV:"Lev", NUM:"Num", DEU:"Deut", JOS:"Josh", JDG:"Judg", RUT:"Ruth",
+  "1SA":"1Sam", "2SA":"2Sam", "1KI":"1Kgs", "2KI":"2Kgs", "1CH":"1Chr", "2CH":"2Chr",
+  EZR:"Ezra", NEH:"Neh", EST:"Esth", JOB:"Job", PSA:"Ps", PRO:"Prov", ECC:"Eccl", SNG:"Song",
+  ISA:"Isa", JER:"Jer", LAM:"Lam", EZK:"Ezek", DAN:"Dan", HOS:"Hos", JOL:"Joel", AMO:"Amos",
+  OBA:"Obad", JON:"Jonah", MIC:"Mic", NAM:"Nah", HAB:"Hab", ZEP:"Zeph", HAG:"Hag", ZEC:"Zech", MAL:"Mal",
+};
+
+type OriginalWord = { text: string; lemma?: string; morph?: string };
+type OriginalWordSelection = OriginalWord & { verse: number; language: "히브리어" | "헬라어" };
+
+function morphologyLabel(code?: string): string {
+  if (!code) return "형태 정보 없음";
+  const part = code.includes("/V") || code.startsWith("HV") ? "동사" :
+    code.includes("/N") || code.startsWith("HN") ? "명사" :
+    code.includes("/A") || code.startsWith("HA") ? "형용사" :
+    code.includes("/P") || code.startsWith("HP") ? "대명사" : "문법 태그";
+  return `${part} · ${code}`;
+}
+
 const HIGHLIGHT_COLORS: { key: HighlightColor; label: string }[] = [
   { key: "gold", label: "금색 하이라이트" },
   { key: "sage", label: "세이지 하이라이트" },
@@ -65,6 +85,47 @@ export default function ParallelReader({
 }: ParallelReaderProps) {
   const [editingNoteKey, setEditingNoteKey] = useState<string | null>(null);
   const [noteDraft, setNoteDraft] = useState<string>("");
+  const [originalMode, setOriginalMode] = useState<"off" | "tap" | "inline">("tap");
+  const [hebrewByVerse, setHebrewByVerse] = useState<Record<number, OriginalWord[]>>({});
+  const [selectedOriginalWord, setSelectedOriginalWord] = useState<OriginalWordSelection | null>(null);
+  const [showOriginalVerse, setShowOriginalVerse] = useState<Record<number, boolean>>({});
+
+  useEffect(() => {
+    if (book.testament !== "OT") {
+      setHebrewByVerse({});
+      return;
+    }
+    const code = OSHB_BOOK_CODES[book.id];
+    if (!code) return;
+    const controller = new AbortController();
+    fetch(`https://raw.githubusercontent.com/openscriptures/morphhb/master/wlc/${code}.xml`, { signal: controller.signal })
+      .then((response) => {
+        if (!response.ok) throw new Error("OSHB source unavailable");
+        return response.text();
+      })
+      .then((xml) => {
+        const document = new DOMParser().parseFromString(xml, "application/xml");
+        const parsed: Record<number, OriginalWord[]> = {};
+        const verses = Array.from(document.getElementsByTagNameNS("*", "verse"));
+        for (const verseNode of verses) {
+          const osisId = verseNode.getAttribute("osisID") ?? "";
+          const match = osisId.match(/\\.(\\d+)\\.(\\d+)$/);
+          if (!match || Number(match[1]) !== chapter) continue;
+          const verseNumber = Number(match[2]);
+          const words = Array.from(verseNode.getElementsByTagNameNS("*", "w")).map((node) => ({
+            text: (node.textContent ?? "").trim(),
+            lemma: node.getAttribute("lemma") ?? undefined,
+            morph: node.getAttribute("morph") ?? undefined,
+          })).filter((word) => word.text);
+          if (words.length) parsed[verseNumber] = words;
+        }
+        setHebrewByVerse(parsed);
+      })
+      .catch((error) => {
+        if (error.name !== "AbortError") setHebrewByVerse({});
+      });
+    return () => controller.abort();
+  }, [book.id, book.testament, chapter]);
 
   const activeCols = (["nkrv", "kjv", "lxx"] as TranslationKey[]).filter(
     (k) => settings.visibleColumns[k]
@@ -181,7 +242,12 @@ export default function ParallelReader({
             )}
           </div>
         </div>
-
+        <div className="original-language-toolbar" aria-label="원어 표시 설정">
+          <span className="original-language-label">원어</span>
+          <button type="button" className={originalMode === "off" ? "active" : ""} onClick={() => { setOriginalMode("off"); setSelectedOriginalWord(null); }}>숨김</button>
+          <button type="button" className={originalMode === "tap" ? "active" : ""} onClick={() => setOriginalMode("tap")}>단어 분석</button>
+          <button type="button" className={originalMode === "inline" ? "active" : ""} onClick={() => setOriginalMode("inline")}>전체 병기</button>
+        </div>
       </section>
 
       {chapterData.verses.length === 0 ? (
@@ -276,6 +342,60 @@ export default function ParallelReader({
                           </div>
                         </div>
                       ))}
+                    </div>
+                  )}
+
+                  {originalMode !== "off" && (
+                    <div className="original-verse-panel" onClick={(e) => e.stopPropagation()}>
+                      {book.testament === "OT" ? (
+                        <>
+                          {originalMode === "tap" && !showOriginalVerse[entry.verse] ? (
+                            <button type="button" className="original-reveal-btn" onClick={() => setShowOriginalVerse((prev) => ({ ...prev, [entry.verse]: true }))}>히브리어 원문 보기</button>
+                          ) : (
+                            <>
+                              <div className="original-verse-heading">히브리어 원문 · OSHB</div>
+                              <div className="original-word-list" dir="rtl">
+                                {(hebrewByVerse[entry.verse] ?? []).map((word, index) => (
+                                  <button key={index} type="button" className={selectedOriginalWord?.verse === entry.verse && selectedOriginalWord.text === word.text ? "original-word selected" : "original-word"} onClick={() => setSelectedOriginalWord({ ...word, verse: entry.verse, language: "히브리어" })}>
+                                    {word.text}
+                                  </button>
+                                ))}
+                                {!hebrewByVerse[entry.verse]?.length && <span className="original-loading">히브리어 원문을 불러오는 중이거나 해당 절의 데이터가 없습니다.</span>}
+                              </div>
+                              {originalMode === "tap" && <button type="button" className="original-reveal-btn" onClick={() => setShowOriginalVerse((prev) => ({ ...prev, [entry.verse]: false }))}>원문 접기</button>}
+                            </>
+                          )}
+                        </>
+                      ) : (
+                        <>
+                          <div className="original-verse-heading">헬라어 원문 · Byzantine GNT</div>
+                          <div className="original-word-list" dir="ltr">
+                            {(entry.gnt ?? entry.lxx ?? "").split(/(\\s+)/).filter(Boolean).map((token, index) => (
+                              /^\\s+$/.test(token) ? token : (
+                                <button key={index} type="button" className={selectedOriginalWord?.verse === entry.verse && selectedOriginalWord.text === token ? "original-word selected" : "original-word"} onClick={() => setSelectedOriginalWord({ text: token, verse: entry.verse, language: "헬라어" })}>{token}</button>
+                              )
+                            ))}
+                            {!(entry.gnt ?? entry.lxx) && <span className="original-loading">이 절의 헬라어 원문 데이터가 아직 없습니다.</span>}
+                          </div>
+                        </>
+                      )}
+                      {selectedOriginalWord?.verse === entry.verse && (
+                        <div className="original-word-detail">
+                          <strong>{selectedOriginalWord.language} 단어 분석</strong>
+                          <span className="original-detail-word">{selectedOriginalWord.text}</span>
+                          {selectedOriginalWord.language === "히브리어" ? (
+                            <>
+                              <span>어휘 번호: {selectedOriginalWord.lemma ?? "자료 없음"}</span>
+                              <span>형태: {morphologyLabel(selectedOriginalWord.morph)}</span>
+                            </>
+                          ) : (
+                            <>
+                              <span>음역: {transliterateGreek(selectedOriginalWord.text.replace(/[··,.;:·]/g, ""))}</span>
+                              <span>표제어·형태소: 현재 연결된 신약 원문은 형태소 태그를 제공하지 않아 별도 확인이 필요합니다.</span>
+                            </>
+                          )}
+                        </div>
+                      )}
                     </div>
                   )}
 
