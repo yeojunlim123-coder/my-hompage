@@ -237,24 +237,28 @@ export default function ParallelReader({
     );
   };
 
-  const renderKoreanWithGreekAnnotations = (text: string, terms: GreekKoreanTerm[]) => {
+  const renderKoreanWithGreekAnnotations = (text: string, terms: GreekKoreanTerm[], highlightClass: string) => {
     const pattern = new RegExp(`(${terms.map((term) => term.korean).sort((a, b) => b.length - a.length).join("|")})`, "g");
     return text.split(pattern).map((part, index) => {
       const term = terms.find((item) => item.korean === part);
-      if (!term) return part;
-      // Korean word followed directly by the actual Greek form found in this verse.
-      return <span key={index}>{part} ({term.verseForm ?? term.greek})</span>;
+      if (!term) return <span key={index} className={highlightClass}>{part}</span>;
+      // Apply the highlight to Korean text only; keep the Greek annotation unhighlighted.
+      return <React.Fragment key={index}>
+        <span className={highlightClass}>{part}</span>{" "}
+        <span className="greek-inline-original">{term.verseForm ?? term.greek}</span>
+      </React.Fragment>;
     });
   };
 
-  const renderCellBody = (col: TranslationKey, entry: VerseEntry) => {
+  const renderCellBody = (col: TranslationKey, entry: VerseEntry, highlight?: StudyHighlight) => {
     if (col === "nkrv") {
       const greekTerms = book.testament === "NT" ? findGreekTermsInVerse(entry.gnt) : [];
+      const highlightClass = highlight ? `verse-text-highlight hl-text-${highlight.color}` : "";
       return entry.nkrv ? (
         <p className="text-nkrv">
           {book.testament === "NT" && originalMode !== "off" && greekTerms.length
-            ? renderKoreanWithGreekAnnotations(entry.nkrv, greekTerms)
-            : entry.nkrv}
+            ? renderKoreanWithGreekAnnotations(entry.nkrv, greekTerms, highlightClass)
+            : <span className={highlightClass}>{entry.nkrv}</span>}
         </p>
       ) : (
         <p className="missing-verse-text">
@@ -378,7 +382,6 @@ export default function ParallelReader({
               const rowClasses = [
                 "verse-row",
                 isSelected ? "selected" : "",
-                highlight ? `hl-${highlight.color}` : "",
               ]
                 .filter(Boolean)
                 .join(" ");
@@ -401,7 +404,7 @@ export default function ParallelReader({
                         <div key={col} className="verse-cell">
                           <span className="verse-num">{entry.verse}</span>
                           <div className="verse-body-wrap">
-                            {renderCellBody(col, entry)}
+                            {renderCellBody(col, entry, highlight)}
                           </div>
                         </div>
                       ))}
