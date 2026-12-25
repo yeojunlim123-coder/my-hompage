@@ -1137,3 +1137,97 @@ button {
     font-size: 22px;
   }
 }
+
+
+/* Original-language reader */
+.original-language-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+.original-language-label {
+  color: var(--text-muted);
+  font-size: 12px;
+  margin-right: 3px;
+}
+.original-language-toolbar button,
+.original-reveal-btn {
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  padding: 6px 11px;
+  color: var(--text-secondary);
+  background: var(--bg-surface);
+  font-size: 12px;
+}
+.original-language-toolbar button.active {
+  color: var(--accent-primary);
+  border-color: var(--accent-primary);
+  background: var(--accent-primary-soft);
+  font-weight: 700;
+}
+.original-verse-panel {
+  margin: 10px 0 4px 28px;
+  padding: 11px 13px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+}
+.original-verse-heading {
+  margin-bottom: 8px;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+.original-word-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 7px;
+  line-height: 1.9;
+}
+.original-word {
+  color: var(--text-primary);
+  font-family: var(--grk-scripture);
+  font-size: 19px;
+  padding: 1px 3px;
+  border-radius: 5px;
+}
+.original-word.selected {
+  color: var(--accent-primary);
+  background: var(--accent-primary-soft);
+  outline: 1px solid var(--accent-primary);
+}
+.original-loading {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+.original-word-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+.original-word-detail strong {
+  color: var(--text-primary);
+}
+.original-detail-word {
+  color: var(--accent-primary);
+  font-family: var(--grk-scripture);
+  font-size: 22px;
+}
+.original-reveal-btn {
+  padding: 4px 9px;
+}
+@media (max-width: 640px) {
+  .original-language-toolbar { justify-content: flex-start; }
+  .original-verse-panel { margin-left: 0; }
+}
