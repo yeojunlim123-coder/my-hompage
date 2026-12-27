@@ -140,6 +140,7 @@ export default function ParallelReader({
 }: ParallelReaderProps) {
   const [editingNoteKey, setEditingNoteKey] = useState<string | null>(null);
   const [noteDraft, setNoteDraft] = useState<string>("");
+  // Vercel production redeploy trigger
   const [originalMode, setOriginalMode] = useState<"off" | "tap" | "inline">("off");
   const [hebrewByVerse, setHebrewByVerse] = useState<Record<number, OriginalWord[]>>({});
   const [selectedOriginalWord, setSelectedOriginalWord] = useState<OriginalWordSelection | null>(null);
