@@ -2,9 +2,8 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   /* config options here */
-  output: "export",
-  basePath: "/my-hompage",
-  images: { unoptimized: true },
+  cacheComponents: true,
+  partialPrefetching: true,
 };
 
 export default nextConfig;
