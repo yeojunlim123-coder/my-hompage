@@ -2,9 +2,6 @@
 
 import React, { useMemo, useState } from "react";
 import { CloseIcon, SearchIcon } from "@/components/Icons";
-import { BIBLE_BOOKS } from "@/data/books";
-import { stripGreekDiacritics } from "@/lib/transliterate";
-import { CustomTranslationStore } from "@/types/bible";
 
 type LexiconEntry = {
   greek: string;
@@ -46,55 +43,9 @@ const ENTRIES: LexiconEntry[] = [
 
 const CATEGORIES = ["전체", "인간 전체", "내적·영적 구성", "외적·육체적 구성", "지혜와 지식", "언어와 사유", "신앙과 실천"] as const;
 
-
-const GOSPEL_IDS = ["MAT", "MRK", "LUK", "JHN"];
-const LEMMA_FORMS: Record<string, string[]> = {
-  "ψυχη": ["ψυχη", "ψυχης", "ψυχη", "ψυχην", "ψυχαι", "ψυχων", "ψυχαις", "ψυχας"],
-  "πνευμα": ["πνευμα", "πνευματος", "πνευματι", "πνευματα", "πνευματων", "πνευμασι", "πνευμασιν"],
-  "ζωη": ["ζωη", "ζωης", "ζωη", "ζωην", "ζωαι", "ζωων", "ζωαις", "ζωας"],
-};
-
-function getGospelReferences(corpus: CustomTranslationStore, lemma: string): string {
-  const forms = LEMMA_FORMS[lemma];
-  if (!forms) return "";
-  const refs: string[] = [];
-  for (const book of BIBLE_BOOKS.filter((item) => GOSPEL_IDS.includes(item.id))) {
-    const chapters = corpus.lxx?.[book.id] ?? {};
-    for (const chapter of Object.keys(chapters).map(Number).sort((a, b) => a - b)) {
-      const verses = chapters[chapter] ?? {};
-      for (const verse of Object.keys(verses).map(Number).sort((a, b) => a - b)) {
-        const tokens = (verses[verse].match(/[\p{Script=Greek}]+/gu) ?? [])
-          .map((token) => stripGreekDiacritics(token.toLowerCase()).replace(/ς/g, "σ"));
-        if (tokens.some((token) => forms.includes(token))) refs.push(book.koAbbr + " " + chapter + ":" + verse);
-      }
-    }
-  }
-  return refs.join("; ");
-}
-
-
-function getKoreanWordReferences(corpus: CustomTranslationStore, word: string): string {
-  const refs: string[] = [];
-  for (const book of BIBLE_BOOKS.filter((item) => GOSPEL_IDS.includes(item.id))) {
-    const chapters = corpus.nkrv?.[book.id] ?? {};
-    for (const chapter of Object.keys(chapters).map(Number).sort((a, b) => a - b)) {
-      for (const verse of Object.keys(chapters[chapter] ?? {}).map(Number).sort((a, b) => a - b)) {
-        if ((chapters[chapter][verse] ?? "").includes(word)) refs.push(book.koAbbr + " " + chapter + ":" + verse);
-      }
-    }
-  }
-  return refs.join("; ");
-}
-
-export default function GreekHumanLexicon({ onClose, corpus }: { onClose: () => void; corpus: CustomTranslationStore }) {
+export default function GreekHumanLexicon({ onClose }: { onClose: () => void }) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<(typeof CATEGORIES)[number]>("전체");
-  const dynamicReferences = useMemo(() => ({
-    "ψυχή": getGospelReferences(corpus, "ψυχη"),
-    "πνεῦμα": getGospelReferences(corpus, "πνευμα"),
-    "ζωή": getGospelReferences(corpus, "ζωη"),
-  }), [corpus]);
-  const koreanLifeReferences = useMemo(() => getKoreanWordReferences(corpus, "목숨"), [corpus]);
   const filtered = useMemo(() => ENTRIES.filter((entry) => {
     const matchesCategory = category === "전체" || entry.category === category;
     const haystack = [entry.greek, entry.transliteration, entry.lemma, entry.gloss, entry.explanation].join(" ").toLowerCase();
@@ -136,18 +87,8 @@ export default function GreekHumanLexicon({ onClose, corpus }: { onClose: () => 
                 </div>
                 <strong className="greek-lexicon-gloss">{entry.gloss}</strong>
                 <p>{entry.explanation}</p>
-                <div className="greek-lexicon-references">
-                  {["ψυχή", "πνεῦμα", "ζωή"].includes(entry.greek)
-                    ? <>복음서 전체 용례: {dynamicReferences[entry.greek as "ψυχή" | "πνεῦμα" | "ζωή"] || "현재 불러온 본문에서 일치 용례 없음"}</>
-                    : <>대표 본문: {entry.references}</>}
-                </div>
-                {entry.greek === "ψυχή" && (
-                  <div className="greek-lexicon-references">
-                    개역한글에서 ‘목숨’이 포함된 복음서 구절: {koreanLifeReferences || "일치 구절 없음"}
-                  </div>
-                )}
+                <div className="greek-lexicon-references">대표 본문: {entry.references}</div>
                 {entry.note && <div className="greek-lexicon-note">{entry.note}</div>}
-                {["ψυχή", "πνεῦμα", "ζωή"].includes(entry.greek) && <div className="greek-lexicon-note">앱이 불러온 비잔틴 신약 헬라어 본문에서 명사의 주요 굴절형을 단어 단위로 대조한 결과입니다. 파생어는 포함하지 않습니다.</div>}
               </article>
             ))}
             {filtered.length === 0 && <p className="greek-lexicon-empty">검색 결과가 없습니다.</p>}
