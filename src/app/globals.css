@@ -1168,13 +1168,6 @@ button {
   background: var(--accent-primary-soft);
   font-weight: 700;
 }
-.original-language-toolbar button[aria-pressed="false"] {
-  color: var(--text-secondary);
-  border-style: dashed;
-}
-.original-language-toolbar button[aria-pressed="true"] {
-  box-shadow: 0 0 0 2px var(--accent-primary-soft);
-}
 .original-verse-panel {
   margin: 10px 0 4px 28px;
   padding: 11px 13px;
@@ -1453,14 +1446,3 @@ button {
 .hebrew-vocab-row strong { font-family: "Times New Roman", serif; font-size: 1.2rem; line-height: 1.6; white-space: nowrap; }
 .hebrew-vocab-row span { font-size: .9rem; text-align: right; color: var(--muted, #777); }
 @media (max-width: 560px) { .hebrew-vocab-grid { grid-template-columns: 1fr; } }
-
-/* Expandable verse picker in the book navigator */
-.chapter-picker-item { min-width: 0; }
-.chapter-cell-btn.expanded { outline: 2px solid var(--accent-primary); outline-offset: 1px; }
-.verse-picker-panel { margin: 6px 0 10px; padding: 10px; border: 1px solid var(--border-subtle); border-radius: 10px; background: var(--bg-subtle); }
-.verse-picker-title { margin-bottom: 8px; color: var(--text-secondary); font-size: 12px; font-weight: 600; }
-.verse-picker-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
-.verse-picker-btn { min-height: 34px; border: 1px solid var(--border-subtle); border-radius: 7px; background: var(--bg-page); color: var(--text-primary); font-size: 13px; }
-.verse-picker-btn:hover, .verse-picker-btn:active { border-color: var(--accent-primary); background: var(--accent-primary-soft); }
-.verse-picker-empty { margin: 0; color: var(--text-muted); font-size: 12px; }
-@media (max-width: 420px) { .verse-picker-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
