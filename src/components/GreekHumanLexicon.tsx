@@ -63,7 +63,7 @@ function getGospelReferences(corpus: CustomTranslationStore, lemma: string): str
     for (const chapter of Object.keys(chapters).map(Number).sort((a, b) => a - b)) {
       const verses = chapters[chapter] ?? {};
       for (const verse of Object.keys(verses).map(Number).sort((a, b) => a - b)) {
-        const tokens = (verses[verse].match(/[\\p{Script=Greek}]+/gu) ?? [])
+        const tokens = (verses[verse].match(/[\p{Script=Greek}]+/gu) ?? [])
           .map((token) => stripGreekDiacritics(token.toLowerCase()).replace(/ς/g, "σ"));
         if (tokens.some((token) => forms.includes(token))) refs.push(book.koAbbr + " " + chapter + ":" + verse);
       }
