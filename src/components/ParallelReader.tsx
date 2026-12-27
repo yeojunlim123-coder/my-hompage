@@ -335,7 +335,8 @@ export default function ParallelReader({
             <button
               type="button"
               className={originalMode !== "off" ? "active" : ""}
-              onClick={() => setOriginalMode("inline")}
+              aria-pressed={originalMode !== "off"}
+              onClick={() => setOriginalMode((current) => current === "off" ? "inline" : "off")}
             >
               헬라어 표시
             </button>
