@@ -66,10 +66,6 @@ export default function TopHeader({
   onUpdateSettings,
 }: TopHeaderProps) {
   const toggleColumn = (key: TranslationKey) => {
-    const activeCount = Object.values(settings.visibleColumns).filter(Boolean).length;
-    if (settings.visibleColumns[key] && activeCount <= 1) {
-      return; // Keep at least one translation visible
-    }
     onUpdateSettings({
       visibleColumns: {
         ...settings.visibleColumns,
