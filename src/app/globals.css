@@ -1168,6 +1168,13 @@ button {
   background: var(--accent-primary-soft);
   font-weight: 700;
 }
+.original-language-toolbar button[aria-pressed="false"] {
+  color: var(--text-secondary);
+  border-style: dashed;
+}
+.original-language-toolbar button[aria-pressed="true"] {
+  box-shadow: 0 0 0 2px var(--accent-primary-soft);
+}
 .original-verse-panel {
   margin: 10px 0 4px 28px;
   padding: 11px 13px;
