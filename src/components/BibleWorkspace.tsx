@@ -394,7 +394,7 @@ function BibleWorkspaceClient() {
           currentBookId={currentBook.id}
           currentChapter={chapter}
           customCorpus={customCorpus}
-          onSelect={(bId, ch, verse) => navigateTo(bId, ch, verse)}
+          onSelect={(bId, ch) => navigateTo(bId, ch)}
           onClose={() => setIsNavigatorOpen(false)}
         />
       )}
