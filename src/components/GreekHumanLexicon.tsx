@@ -72,6 +72,20 @@ function getGospelReferences(corpus: CustomTranslationStore, lemma: string): str
   return refs.join("; ");
 }
 
+
+function getKoreanWordReferences(corpus: CustomTranslationStore, word: string): string {
+  const refs: string[] = [];
+  for (const book of BIBLE_BOOKS.filter((item) => GOSPEL_IDS.includes(item.id))) {
+    const chapters = corpus.nkrv?.[book.id] ?? {};
+    for (const chapter of Object.keys(chapters).map(Number).sort((a, b) => a - b)) {
+      for (const verse of Object.keys(chapters[chapter] ?? {}).map(Number).sort((a, b) => a - b)) {
+        if ((chapters[chapter][verse] ?? "").includes(word)) refs.push(book.koAbbr + " " + chapter + ":" + verse);
+      }
+    }
+  }
+  return refs.join("; ");
+}
+
 export default function GreekHumanLexicon({ onClose, corpus }: { onClose: () => void; corpus: CustomTranslationStore }) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<(typeof CATEGORIES)[number]>("전체");
@@ -80,6 +94,7 @@ export default function GreekHumanLexicon({ onClose, corpus }: { onClose: () => 
     "πνεῦμα": getGospelReferences(corpus, "πνευμα"),
     "ζωή": getGospelReferences(corpus, "ζωη"),
   }), [corpus]);
+  const koreanLifeReferences = useMemo(() => getKoreanWordReferences(corpus, "목숨"), [corpus]);
   const filtered = useMemo(() => ENTRIES.filter((entry) => {
     const matchesCategory = category === "전체" || entry.category === category;
     const haystack = [entry.greek, entry.transliteration, entry.lemma, entry.gloss, entry.explanation].join(" ").toLowerCase();
@@ -126,6 +141,11 @@ export default function GreekHumanLexicon({ onClose, corpus }: { onClose: () => 
                     ? <>복음서 전체 용례: {dynamicReferences[entry.greek as "ψυχή" | "πνεῦμα" | "ζωή"] || "현재 불러온 본문에서 일치 용례 없음"}</>
                     : <>대표 본문: {entry.references}</>}
                 </div>
+                {entry.greek === "ψυχή" && (
+                  <div className="greek-lexicon-references">
+                    개역한글에서 ‘목숨’이 포함된 복음서 구절: {koreanLifeReferences || "일치 구절 없음"}
+                  </div>
+                )}
                 {entry.note && <div className="greek-lexicon-note">{entry.note}</div>}
                 {["ψυχή", "πνεῦμα", "ζωή"].includes(entry.greek) && <div className="greek-lexicon-note">앱이 불러온 비잔틴 신약 헬라어 본문에서 명사의 주요 굴절형을 단어 단위로 대조한 결과입니다. 파생어는 포함하지 않습니다.</div>}
               </article>
