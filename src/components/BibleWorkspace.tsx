@@ -441,7 +441,7 @@ function BibleWorkspaceClient() {
         />
       )}
 
-      {isGreekLexiconOpen && <GreekHumanLexicon onClose={() => setIsGreekLexiconOpen(false)} corpus={customCorpus} />}
+      {isGreekLexiconOpen && <GreekHumanLexicon onClose={() => setIsGreekLexiconOpen(false)} />}
       {isHebrewLexiconOpen && <HebrewLessonLexicon onClose={() => setIsHebrewLexiconOpen(false)} />}
 
       {isDataModalOpen && (
