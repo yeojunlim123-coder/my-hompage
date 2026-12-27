@@ -68,6 +68,23 @@ export function resolveChapterData(
   };
 }
 
+const GREEK_LEMMA_FORMS: Record<string, string[]> = {
+  "ψυχη": ["ψυχη", "ψυχης", "ψυχη", "ψυχην", "ψυχαι", "ψυχων", "ψυχαις", "ψυχας"],
+  "πνευμα": ["πνευμα", "πνευματος", "πνευματι", "πνευματα", "πνευματων", "πνευμασι", "πνευμασιν"],
+  "ζωη": ["ζωη", "ζωης", "ζωη", "ζωην", "ζωαι", "ζωων", "ζωαις", "ζωας"],
+};
+
+function normalizeGreekToken(value: string): string {
+  return stripGreekDiacritics(value.toLowerCase()).replace(/ς/g, "σ");
+}
+
+function matchesGreekLemma(text: string, query: string): boolean {
+  const forms = GREEK_LEMMA_FORMS[normalizeGreekToken(query)];
+  if (!forms) return false;
+  const tokens = text.match(/[\p{Script=Greek}]+/gu) ?? [];
+  return tokens.some((token) => forms.includes(normalizeGreekToken(token)));
+}
+
 export interface SearchHit {
   bookId: string;
   chapter: number;
@@ -130,7 +147,8 @@ export function searchVerses(
         if (
           cleanGreek.includes(qGreekClean) ||
           translit.includes(qLower) ||
-          brentonSource.toLowerCase().includes(qLower)
+          brentonSource.toLowerCase().includes(qLower) ||
+          matchesGreekLemma(greekSource, q)
         ) {
           matchedIn.push("lxx");
         }
