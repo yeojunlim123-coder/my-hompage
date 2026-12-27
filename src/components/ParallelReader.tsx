@@ -140,7 +140,7 @@ export default function ParallelReader({
 }: ParallelReaderProps) {
   const [editingNoteKey, setEditingNoteKey] = useState<string | null>(null);
   const [noteDraft, setNoteDraft] = useState<string>("");
-  const [originalMode, setOriginalMode] = useState<"off" | "tap" | "inline">("inline");
+  const [originalMode, setOriginalMode] = useState<"off" | "tap" | "inline">("off");
   const [hebrewByVerse, setHebrewByVerse] = useState<Record<number, OriginalWord[]>>({});
   const [selectedOriginalWord, setSelectedOriginalWord] = useState<OriginalWordSelection | null>(null);
   const [showOriginalVerse, setShowOriginalVerse] = useState<Record<number, boolean>>({});
@@ -320,10 +320,13 @@ export default function ParallelReader({
         <div className="original-language-toolbar" aria-label="원어 표시 설정">
           <span className="original-language-label">원어</span>
           {book.testament === "NT" ? (
-            <>
-              <button type="button" className={originalMode === "off" ? "active" : ""} onClick={() => setOriginalMode("off")}>헬라어 숨김</button>
-              <button type="button" className={originalMode !== "off" ? "active" : ""} onClick={() => setOriginalMode("inline")}>괄호 표시</button>
-            </>
+            <button
+              type="button"
+              className={originalMode !== "off" ? "active" : ""}
+              onClick={() => setOriginalMode("inline")}
+            >
+              헬라어 표시
+            </button>
           ) : (
             <>
               <button type="button" className={originalMode === "off" ? "active" : ""} onClick={() => { setOriginalMode("off"); setSelectedOriginalWord(null); }}>숨김</button>
