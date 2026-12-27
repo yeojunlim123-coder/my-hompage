@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import {
   BookmarkIcon,
   CopyIcon,
@@ -146,6 +146,18 @@ export default function ParallelReader({
   const [showOriginalVerse, setShowOriginalVerse] = useState<Record<number, boolean>>({});
   const [selectedGreekAnnotation, setSelectedGreekAnnotation] = useState<{ verse: number; term: GreekKoreanTerm } | null>(null);
 
+  // Precompute Greek annotations once per loaded chapter so the display button
+  // only changes visibility and does not repeat lexical matching on every render.
+  const greekTermsByVerse = useMemo(() => {
+    const result = new Map<number, GreekKoreanTerm[]>();
+    if (book.testament === "NT") {
+      for (const entry of chapterData.verses) {
+        result.set(entry.verse, findGreekTermsInVerse(entry.gnt));
+      }
+    }
+    return result;
+  }, [book.testament, chapterData.verses]);
+
   useEffect(() => {
     if (book.testament !== "OT") {
       setHebrewByVerse({});
@@ -257,7 +269,7 @@ export default function ParallelReader({
 
   const renderCellBody = (col: TranslationKey, entry: VerseEntry, highlight?: StudyHighlight) => {
     if (col === "nkrv") {
-      const greekTerms = book.testament === "NT" ? findGreekTermsInVerse(entry.gnt) : [];
+      const greekTerms = book.testament === "NT" ? (greekTermsByVerse.get(entry.verse) ?? []) : [];
       const highlightClass = highlight ? `verse-text-highlight hl-text-${highlight.color}` : "";
       return entry.nkrv ? (
         <p className="text-nkrv">
