@@ -4,13 +4,14 @@ import React, { useMemo, useState } from "react";
 import { CloseIcon } from "@/components/Icons";
 import { BIBLE_BOOKS } from "@/data/books";
 import { getBuiltinCoverageMap } from "@/data/corpus";
+import { resolveChapterData } from "@/lib/bibleMerge";
 import { CustomTranslationStore, Testament } from "@/types/bible";
 
 interface BookNavigatorModalProps {
   currentBookId: string;
   currentChapter: number;
   customCorpus: CustomTranslationStore;
-  onSelect: (bookId: string, chapter: number) => void;
+  onSelect: (bookId: string, chapter: number, verse?: number) => void;
   onClose: () => void;
 }
 
@@ -25,6 +26,7 @@ export default function BookNavigatorModal({
   const [testament, setTestament] = useState<Testament>(initialBook.testament);
   const [activeBookId, setActiveBookId] = useState<string>(initialBook.id);
   const [filterText, setFilterText] = useState("");
+  const [expandedChapter, setExpandedChapter] = useState<number>(currentChapter);
 
   const coverageMap = useMemo(() => {
     const map: Record<string, Set<number>> = {};
@@ -141,18 +143,33 @@ export default function BookNavigatorModal({
               {Array.from({ length: activeBook.chapters }, (_, i) => i + 1).map((ch) => {
                 const isCurrent = activeBook.id === currentBookId && ch === currentChapter;
                 const hasData = activeBookChapters.has(ch);
+                const chapterVerses = resolveChapterData(activeBook.id, ch, customCorpus).verses;
+                const isExpanded = expandedChapter === ch;
                 return (
-                  <button
-                    key={ch}
-                    type="button"
-                    className={`chapter-cell-btn ${hasData ? "has-data" : ""} ${isCurrent ? "current" : ""}`}
-                    onClick={() => {
-                      onSelect(activeBook.id, ch);
-                      onClose();
-                    }}
-                  >
-                    {ch}
-                  </button>
+                  <div key={ch} className="chapter-picker-item">
+                    <button
+                      type="button"
+                      className={`chapter-cell-btn ${hasData ? "has-data" : ""} ${isCurrent ? "current" : ""} ${isExpanded ? "expanded" : ""}`}
+                      aria-expanded={isExpanded}
+                      onClick={() => setExpandedChapter(isExpanded ? 0 : ch)}
+                    >
+                      {ch}
+                    </button>
+                    {isExpanded && (
+                      <div className="verse-picker-panel">
+                        <div className="verse-picker-title">{activeBook.koName} {ch}장 · 절 선택</div>
+                        {chapterVerses.length > 0 ? (
+                          <div className="verse-picker-grid">
+                            {chapterVerses.map((entry) => (
+                              <button key={entry.verse} type="button" className="verse-picker-btn" onClick={() => { onSelect(activeBook.id, ch, entry.verse); onClose(); }}>
+                                {entry.verse}
+                              </button>
+                            ))}
+                          </div>
+                        ) : <p className="verse-picker-empty">이 장의 절 데이터가 아직 없습니다.</p>}
+                      </div>
+                    )}
+                  </div>
                 );
               })}
             </div>
